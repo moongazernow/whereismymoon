@@ -85,13 +85,8 @@
             display: inline-flex;
         }
 
-        body.sim-mode-active #open-mobile-preview-btn {
-            bottom: auto;
-            top: 1rem;
-        }
-
         .moon-aura {
-            filter: drop-shadow(0 0 28px rgba(245, 215, 142, 0.28));
+            filter: drop-shadow(0 0 28px rgba(254, 249, 195, 0.28));
         }
 
         @keyframes pulseLive {
@@ -180,9 +175,9 @@
                 <!-- כותרת ובחירת מיקום בישראל -->
                 <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                        <div class="w-11 h-11 rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M 15.2 3.6 A 9 9 0 1 0 15.2 20.4 A 7.4 8.7 0 0 1 15.2 3.6 Z"/>
                             </svg>
                         </div>
                         <div>
@@ -236,12 +231,12 @@
                     <div class="w-48 h-48 sm:w-56 sm:h-56 moon-aura">
                         <svg id="moon-phase-svg" viewBox="0 0 200 200" class="w-full h-full">
                             <defs>
-                                <!-- צד מואר מציאותי -->
+                                <!-- צד מואר מציאותי בגוון צהוב בהיר -->
                                 <radialGradient id="moonLightGrad" cx="38%" cy="35%" r="68%">
-                                    <stop offset="0%" stop-color="#fffef7"/>
-                                    <stop offset="50%" stop-color="#f4e6c6"/>
-                                    <stop offset="85%" stop-color="#d8c59e"/>
-                                    <stop offset="100%" stop-color="#bcae8e"/>
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="48%" stop-color="#fefce8"/>
+                                    <stop offset="82%" stop-color="#fef9c3"/>
+                                    <stop offset="100%" stop-color="#f3e8be"/>
                                 </radialGradient>
                                 <!-- צד מוצל עם Earthshine עדין -->
                                 <radialGradient id="moonDarkGrad" cx="50%" cy="50%" r="55%">
@@ -270,7 +265,7 @@
                                 <path id="moon-lit-path" d="" fill="url(#moonLightGrad)"/>
 
                                 <!-- טקסטורת ימים ירחיים (Maria) ומכתשים עדינים -->
-                                <g opacity="0.15" fill="#64748b" style="mix-blend-mode: multiply;">
+                                <g opacity="0.11" fill="#64748b" style="mix-blend-mode: multiply;">
                                     <ellipse cx="72" cy="68" rx="22" ry="17" transform="rotate(-15 72 68)"/>
                                     <ellipse cx="126" cy="76" rx="19" ry="22" transform="rotate(14 126 76)"/>
                                     <ellipse cx="102" cy="116" rx="21" ry="14" transform="rotate(-10 102 116)"/>
@@ -327,11 +322,17 @@
             <div class="w-full overflow-hidden">
                 <svg id="orbit-diagram-svg" viewBox="105 18 525 264" class="w-full h-auto max-h-[300px]">
                     <defs>
-                        <!-- זוהר השמש מימין -->
+                        <!-- זוהר השמש הענקית מימין -->
                         <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
-                            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.55"/>
+                            <stop offset="76%" stop-color="#fef08a" stop-opacity="0.72"/>
+                            <stop offset="90%" stop-color="#f59e0b" stop-opacity="0.28"/>
                             <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                        </radialGradient>
+                        <!-- פני השמש הענקית מימין -->
+                        <radialGradient id="sunSurfaceGrad" cx="30%" cy="50%" r="70%">
+                            <stop offset="0%" stop-color="#fefce8"/>
+                            <stop offset="45%" stop-color="#fef08a"/>
+                            <stop offset="100%" stop-color="#f59e0b"/>
                         </radialGradient>
                         <!-- אוקיינוס כדור הארץ -->
                         <radialGradient id="earthOceanGrad" cx="65%" cy="45%" r="65%">
@@ -349,10 +350,10 @@
                         </clipPath>
                     </defs>
 
-                    <!-- השמש בצד ימין -->
-                    <g transform="translate(565, 150)">
-                        <circle cx="0" cy="0" r="56" fill="url(#sunGlowGrad)"/>
-                        <circle cx="0" cy="0" r="28" fill="#fde047" stroke="#fef9c3" stroke-width="2"/>
+                    <!-- קצה השמש הענקית בצד ימין -->
+                    <g transform="translate(855, 150)">
+                        <circle cx="0" cy="0" r="325" fill="url(#sunGlowGrad)"/>
+                        <circle cx="0" cy="0" r="280" fill="url(#sunSurfaceGrad)" stroke="#fefce8" stroke-width="2.5"/>
                     </g>
 
                     <!-- מסלול ההקפה של הירח סביב כדור הארץ -->
@@ -394,11 +395,11 @@
                     </g>
 
                     <!-- הירח הנע על המסלול (צידו הימני תמיד מואר לכיוון השמש) -->
+                    <!-- הירח הנע על המסלול (ללא הילה, צידו הימני מואר בצהוב בהיר לכיוון השמש) -->
                     <g id="orbit-moon-group" transform="translate(344, 150)">
-                        <circle cx="0" cy="0" r="19" fill="rgba(254, 240, 138, 0.16)"/>
                         <circle cx="0" cy="0" r="14" fill="#1e293b"/>
                         <g clip-path="url(#orbitMoonClip)">
-                            <rect x="0" y="-14" width="14" height="28" fill="#fef08a"/>
+                            <rect x="0" y="-14" width="14" height="28" fill="#fef9c3"/>
                         </g>
                         <circle cx="0" cy="0" r="14" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
                     </g>
@@ -411,7 +412,7 @@
             <div class="flex items-start justify-between gap-2 mb-5">
                 <div>
                     <h2 id="compass-section-title" class="text-lg sm:text-xl font-bold text-slate-100">היכן אראה את הירח כעת?</h2>
-                    <p class="text-xs text-slate-400">כיוון לפי שושנת הרוחות ואזימוט</p>
+                    <p id="compass-section-subtitle" class="text-xs text-slate-400">העזרו במצפן רגיל (או גשו לאתר דרך הטלפון)</p>
                 </div>
                 <span class="sim-active-pill px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0">מצב סימולציה פעיל</span>
             </div>
@@ -534,16 +535,17 @@
                         </span>
                     </div>
 
-                    <!-- הפעלת מצפן חי (מבוסס חיישני טלפון נייד) -->
-                    <div class="flex flex-col items-center gap-1.5 w-full">
+                    <!-- הפעלת מצפן חי (מוצג בטלפון נייד בלבד, מוסתר במחשב) -->
+                    <div id="live-compass-controls" class="hidden flex-col items-center gap-1.5 w-full">
                         <button id="toggle-live-compass-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700/90 border border-sky-400/40 text-sky-100 transition cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
                             </svg>
-                            <span id="live-compass-btn-text">הפעל מצפן חי (טלפון)</span>
+                            <span id="live-compass-btn-text">הפעל מצפן</span>
                         </button>
-                        <p id="live-compass-status" class="text-[11px] text-slate-400 text-center min-h-[16px]"></p>
+                        <p id="live-compass-horizontal-note" class="hidden text-xs font-medium text-emerald-300 text-center">החזיקו את הטלפון במצב מאוזן</p>
+                        <p id="live-compass-status" class="hidden text-[11px] text-amber-200/90 text-center"></p>
                     </div>
                 </div>
 
@@ -617,11 +619,6 @@
                             <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
                             <stop offset="100%" stop-color="#0f172a" stop-opacity="0.02"/>
                         </linearGradient>
-                        <!-- זוהר לירח על הקשת -->
-                        <filter id="arcMoonGlow" x="-50%" y="-50%" width="200%" height="200%">
-                            <feGaussianBlur stdDeviation="4" result="blur"/>
-                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                        </filter>
                         <!-- קליפ עיגול הירח על הקשת להצגת המופע האמיתי -->
                         <clipPath id="arcMoonCircleClip">
                             <circle cx="0" cy="0" r="11"/>
@@ -678,13 +675,13 @@
                     </g>
 
                     <!-- סמן מיקום הירח הנוכחי על הקשת עם מופע הירח האמיתי (מוצג רק כשמעל האופק) -->
+                    <!-- סמן מיקום הירח הנוכחי על הקשת עם מופע הירח האמיתי (ללא הילה, צהוב בהיר) -->
                     <g id="arc-current-moon" style="display: none;" transform="translate(400, 105)">
-                        <circle cx="0" cy="0" r="16" fill="rgba(254, 240, 138, 0.22)" filter="url(#arcMoonGlow)"/>
-                        <circle cx="0" cy="0" r="11" fill="#131c33" stroke="rgba(245, 215, 142, 0.55)" stroke-width="1.2"/>
+                        <circle cx="0" cy="0" r="11" fill="#131c33" stroke="rgba(254, 249, 195, 0.65)" stroke-width="1.2"/>
                         <g clip-path="url(#arcMoonCircleClip)">
-                            <path id="arc-moon-lit-path" d="" fill="#fef08a"/>
+                            <path id="arc-moon-lit-path" d="" fill="#fef9c3"/>
                         </g>
-                        <text id="arc-current-moon-label" x="0" y="29" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="700">כעת</text>
+                        <text id="arc-current-moon-label" x="0" y="29" text-anchor="middle" fill="#fef9c3" font-size="13" font-weight="700">כעת</text>
                     </g>
 
                     <!-- חיווי כשהירח מתחת לאופק -->
@@ -787,7 +784,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- הירח המלא הבא -->
             <section class="glass-card glass-card-hover rounded-3xl p-5 sm:p-6 flex items-center gap-4">
-                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-100 via-amber-200 to-amber-400 shadow-[0_0_25px_rgba(251,191,36,0.4)] shrink-0 border border-amber-100/60"></div>
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-yellow-50 via-yellow-100 to-amber-200 shadow-[0_0_24px_rgba(254,249,195,0.42)] shrink-0 border border-yellow-100/75"></div>
                 <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-base sm:text-lg font-bold text-amber-100">הירח המלא הבא</h2>
@@ -817,45 +814,6 @@
             חישובים אסטרונומיים עצמאיים לפי שיטת Jean Meeus (כולל פרלקסה טופוצנטרית ושבירה אטמוספרית) • מותאם לשעון ישראל (Asia/Jerusalem)
         </footer>
     </main>
-
-    <!-- כלי זמני לתצוגה מקדימה של טלפון נייד -->
-    <div id="mobile-preview-ui">
-        <!-- כפתור צף בפינה השמאלית התחתונה -->
-        <button id="open-mobile-preview-btn" type="button" class="fixed bottom-4 left-4 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-sky-500/90 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm shadow-[0_10px_30px_rgba(14,165,233,0.45)] border border-sky-200/70 transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="2.5"/>
-                <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-            <span>תצוגת טלפון נייד (זמני)</span>
-        </button>
-
-        <!-- מודל המדמה מסך של טלפון נייד -->
-        <div id="mobile-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-5">
-            <!-- סרגל בקרה עליון לבחירת רוחב מכשיר וסגירה -->
-            <div class="w-full max-w-md flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-700/70 rounded-xl p-1">
-                    <button type="button" data-phone-width="360" class="phone-size-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">קטן (360px)</button>
-                    <button type="button" data-phone-width="390" class="phone-size-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/40 transition cursor-pointer">רגיל (390px)</button>
-                    <button type="button" data-phone-width="430" class="phone-size-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">גדול (430px)</button>
-                </div>
-                <button id="close-mobile-preview-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-100 text-xs font-semibold transition cursor-pointer">
-                    סגור תצוגה ✕
-                </button>
-            </div>
-
-            <!-- מסגרת הטלפון -->
-            <div id="mobile-device-shell" class="relative bg-slate-900 rounded-[2.6rem] p-2.5 border-[3px] border-slate-600/80 shadow-[0_25px_70px_rgba(0,0,0,0.85)] transition-all duration-300" style="width: 410px; max-width: 100%;">
-                <!-- מגרעת עליונה (Notch) -->
-                <div class="w-24 h-4 bg-slate-950 rounded-b-2xl mx-auto mb-1.5 flex items-center justify-center">
-                    <span class="w-10 h-1 rounded-full bg-slate-800"></span>
-                </div>
-                <!-- מסך הנייד האמיתי (iframe ברוחב מובייל כך שכל ה-breakpoints של Tailwind יפעלו) -->
-                <div class="rounded-[2rem] overflow-hidden bg-slate-950 border border-slate-800">
-                    <iframe id="mobile-preview-frame" title="תצוגה מקדימה של טלפון נייד" class="w-full h-[78vh] max-h-[820px] border-0 block bg-slate-950"></iframe>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <script>
     (function () {
@@ -897,8 +855,9 @@
 
         // מצב מצפן חי (חיישני טלפון נייד)
         let isLiveCompassActive = false;
-        let liveCompassHandler = null;
-        let liveCompassEventName = null;
+        let liveCompassAbsoluteHandler = null;
+        let liveCompassRelativeHandler = null;
+        let hasAbsoluteCompassSignal = false;
         let liveCompassFallbackTimer = null;
         let liveCompassEventCount = 0;
         let liveCompassHeading = null;
@@ -1780,16 +1739,14 @@
                 }
             }
 
-            // עדכון מועדי הירח המלא הבא והירח החדש הבא
+            // עדכון מועדי הירח המלא הבא והירח החדש הבא (תאריך בלבד ללא שעה)
             if (cachedNextFull) {
-                document.getElementById('next-full-greg').textContent =
-                    `${formatGregorianIsrael(cachedNextFull)} • ${formatTimeIsrael(cachedNextFull)}`;
+                document.getElementById('next-full-greg').textContent = formatGregorianIsrael(cachedNextFull);
                 document.getElementById('next-full-heb').textContent = formatHebrewDateIsrael(cachedNextFull);
                 document.getElementById('next-full-countdown').textContent = formatCountdownDays(cachedNextFull, now);
             }
             if (cachedNextNew) {
-                document.getElementById('next-new-greg').textContent =
-                    `${formatGregorianIsrael(cachedNextNew)} • ${formatTimeIsrael(cachedNextNew)}`;
+                document.getElementById('next-new-greg').textContent = formatGregorianIsrael(cachedNextNew);
                 document.getElementById('next-new-heb').textContent = formatHebrewDateIsrael(cachedNextNew);
                 document.getElementById('next-new-countdown').textContent = formatCountdownDays(cachedNextNew, now);
             }
@@ -1937,65 +1894,45 @@
         // ==========================================
         const compassDialEl = document.getElementById('compass-dial');
         const compassLubberEl = document.getElementById('compass-lubber-mark');
+        const compassSectionSubtitle = document.getElementById('compass-section-subtitle');
+        const liveCompassControls = document.getElementById('live-compass-controls');
         const toggleLiveCompassBtn = document.getElementById('toggle-live-compass-btn');
         const liveCompassBtnText = document.getElementById('live-compass-btn-text');
+        const liveCompassHorizontalNote = document.getElementById('live-compass-horizontal-note');
         const liveCompassStatus = document.getElementById('live-compass-status');
 
-        const cardinalAnchors = [
-            { id: 'cardinal-n', x: 120, y: 35 },
-            { id: 'cardinal-s', x: 120, y: 205 },
-            { id: 'cardinal-e', x: 204, y: 120 },
-            { id: 'cardinal-w', x: 36, y: 120 }
-        ];
+        // זיהוי טלפון נייד/מכשיר מגע (במחשב הכפתור נשאר מוסתר)
+        const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
-        /** חילוץ זווית ראש הטלפון מצפון (0-360°) ב-iOS וב-Android */
-        function extractCompassHeading(event) {
-            if (typeof event.webkitCompassHeading === 'number' && !isNaN(event.webkitCompassHeading)) {
-                return (event.webkitCompassHeading + 360) % 360;
+        if (isMobileDevice) {
+            if (compassSectionSubtitle) {
+                compassSectionSubtitle.textContent = 'העזרו במצפן רגיל או הפעילו את המצפן הזה:';
             }
-            if (typeof event.alpha === 'number' && !isNaN(event.alpha)) {
-                // פיצוי סיבוב מסך אם קיים
-                const screenAngle = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number')
-                    ? window.screen.orientation.angle
-                    : (typeof window.orientation === 'number' ? window.orientation : 0);
-                return (360 - event.alpha + screenAngle + 360) % 360;
+            if (liveCompassControls) {
+                liveCompassControls.classList.remove('hidden');
+                liveCompassControls.classList.add('flex');
             }
-            return null;
-        }
-
-        /** סיבוב חוגת שושנת הרוחות תוך שמירה על אותיות הכיוונים וציוני המעלות ישרים וקריאים */
-        function applyDialRotation(angleDeg, smooth) {
-            if (!compassDialEl) return;
-            compassDialEl.style.transition = smooth ? 'transform 0.45s ease-out' : 'transform 0.08s linear';
-            compassDialEl.setAttribute('transform', `rotate(${angleDeg.toFixed(1)} 120 120)`);
-
-            const counterAngle = (-angleDeg).toFixed(1);
-            cardinalAnchors.forEach(({ id, x, y }) => {
-                const el = document.getElementById(id);
-                if (el) el.setAttribute('transform', `rotate(${counterAngle} ${x} ${y})`);
-            });
-
-            const degLabels = document.querySelectorAll('.compass-deg-label');
-            degLabels.forEach((el) => {
-                const cx = el.getAttribute('data-cx');
-                const cy = el.getAttribute('data-cy');
-                el.setAttribute('transform', `rotate(${counterAngle} ${cx} ${cy})`);
-            });
         }
 
         function setLiveCompassUIActive() {
             isLiveCompassActive = true;
             if (compassLubberEl) compassLubberEl.style.display = 'block';
-            if (liveCompassBtnText) liveCompassBtnText.textContent = 'כבה מצפן חי';
+            if (liveCompassBtnText) liveCompassBtnText.textContent = 'כבה מצפן';
+            if (liveCompassHorizontalNote) liveCompassHorizontalNote.classList.remove('hidden');
             if (toggleLiveCompassBtn) {
                 toggleLiveCompassBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-100 transition cursor-pointer';
             }
         }
 
-        function handleDeviceOrientation(event) {
+        function handleDeviceOrientation(event, isAbsoluteSource) {
+            if (!isAbsoluteSource && hasAbsoluteCompassSignal) return;
             const heading = extractCompassHeading(event);
             if (heading === null) return;
 
+            if (isAbsoluteSource) {
+                hasAbsoluteCompassSignal = true;
+            }
             if (!isLiveCompassActive) {
                 setLiveCompassUIActive();
             }
@@ -2013,43 +1950,39 @@
             dialContinuousAngle += delta;
 
             applyDialRotation(dialContinuousAngle, false);
-
-            if (liveCompassStatus) {
-                const hRounded = Math.round(heading);
-                liveCompassStatus.textContent = `מצפן חי פעיל • ראש הטלפון פונה ל-${getCompassDirectionHebrew(hRounded)} (${hRounded}°)`;
-                liveCompassStatus.className = 'text-[11px] text-emerald-300 text-center min-h-[16px]';
-            }
+            setLiveCompassStatusMessage('');
         }
 
         function stopLiveCompass(customMsg) {
             isLiveCompassActive = false;
+            hasAbsoluteCompassSignal = false;
             if (liveCompassFallbackTimer) {
                 clearTimeout(liveCompassFallbackTimer);
                 liveCompassFallbackTimer = null;
             }
-            if (liveCompassHandler && liveCompassEventName) {
-                window.removeEventListener(liveCompassEventName, liveCompassHandler, true);
-                liveCompassHandler = null;
-                liveCompassEventName = null;
+            if (liveCompassAbsoluteHandler) {
+                window.removeEventListener('deviceorientationabsolute', liveCompassAbsoluteHandler, true);
+                liveCompassAbsoluteHandler = null;
+            }
+            if (liveCompassRelativeHandler) {
+                window.removeEventListener('deviceorientation', liveCompassRelativeHandler, true);
+                liveCompassRelativeHandler = null;
             }
             dialContinuousAngle = 0;
             liveCompassHeading = null;
             applyDialRotation(0, true);
 
             if (compassLubberEl) compassLubberEl.style.display = 'none';
-            if (liveCompassBtnText) liveCompassBtnText.textContent = 'הפעל מצפן חי (טלפון)';
+            if (liveCompassBtnText) liveCompassBtnText.textContent = 'הפעל מצפן';
+            if (liveCompassHorizontalNote) liveCompassHorizontalNote.classList.add('hidden');
             if (toggleLiveCompassBtn) {
                 toggleLiveCompassBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700/90 border border-sky-400/40 text-sky-100 transition cursor-pointer';
             }
-            if (liveCompassStatus) {
-                liveCompassStatus.textContent = customMsg || '';
-                liveCompassStatus.className = customMsg
-                    ? 'text-[11px] text-amber-200/90 text-center min-h-[16px]'
-                    : 'text-[11px] text-slate-400 text-center min-h-[16px]';
-            }
+            setLiveCompassStatusMessage(customMsg || '');
         }
 
         async function startLiveCompass(silentAuto = false) {
+            if (!isMobileDevice) return;
             if (typeof window.DeviceOrientationEvent === 'undefined') {
                 if (!silentAuto) {
                     stopLiveCompass('חיישן מצפן אינו זמין בדפדפן או במכשיר זה.');
@@ -2073,26 +2006,24 @@
             }
 
             liveCompassEventCount = 0;
+            hasAbsoluteCompassSignal = false;
             dialContinuousAngle = 0;
 
             if (!silentAuto) {
                 setLiveCompassUIActive();
-                if (liveCompassStatus) {
-                    liveCompassStatus.textContent = 'ממתין לנתוני מצפן... החזק את הטלפון שטוח וסובב אותו.';
-                    liveCompassStatus.className = 'text-[11px] text-sky-200 text-center min-h-[16px]';
-                }
+                setLiveCompassStatusMessage('');
             }
 
-            liveCompassEventName = ('ondeviceorientationabsolute' in window)
-                ? 'deviceorientationabsolute'
-                : 'deviceorientation';
-            liveCompassHandler = handleDeviceOrientation;
-            window.addEventListener(liveCompassEventName, liveCompassHandler, true);
+            // האזנה כפולה (מוחלט + גיבוי רגיל) לתאימות מרבית במכשירי אנדרואיד ו-iOS
+            liveCompassAbsoluteHandler = (ev) => handleDeviceOrientation(ev, true);
+            liveCompassRelativeHandler = (ev) => handleDeviceOrientation(ev, false);
+            window.addEventListener('deviceorientationabsolute', liveCompassAbsoluteHandler, true);
+            window.addEventListener('deviceorientation', liveCompassRelativeHandler, true);
 
-            // בדיקה אם לא התקבלו נתונים מהחיישן (במצב אוטומטי מכבה בשקט ללא הודעת שגיאה)
+            // בדיקה אם לא התקבלו נתונים מהחיישן (במצב אוטומטי מכבה בשקט ללא הודעה)
             liveCompassFallbackTimer = setTimeout(() => {
                 if (liveCompassEventCount === 0) {
-                    stopLiveCompass(silentAuto ? '' : 'לא זוהו נתוני מצפן במכשיר זה (המצפן החי פועל בטלפון נייד תחת HTTPS).');
+                    stopLiveCompass(silentAuto ? '' : 'לא זוהו נתוני מצפן במכשיר זה.');
                 }
             }, silentAuto ? 2500 : 2200);
         }
@@ -2108,89 +2039,15 @@
         }
 
         // ==========================================
-        // 8. כלי זמני לתצוגה מקדימה של טלפון נייד
-        // ==========================================
-        const openMobileBtn = document.getElementById('open-mobile-preview-btn');
-        const closeMobileBtn = document.getElementById('close-mobile-preview-btn');
-        const mobileModal = document.getElementById('mobile-preview-modal');
-        const mobileShell = document.getElementById('mobile-device-shell');
-        const mobileFrame = document.getElementById('mobile-preview-frame');
-        const phoneSizeBtns = document.querySelectorAll('.phone-size-btn');
-
-        function buildMobilePreviewHtml() {
-            const clone = document.documentElement.cloneNode(true);
-            // הסרת כפתור ומודל התצוגה המקדימה מתוך ה-iframe
-            const previewUi = clone.querySelector('#mobile-preview-ui');
-            if (previewUi) previewUi.remove();
-
-            // איפוס מצב סימולציה ואלמנטים דינמיים לפני טעינה מחדש
-            const clonedBody = clone.querySelector('body');
-            if (clonedBody) clonedBody.classList.remove('sim-mode-active');
-
-            const clonedStars = clone.querySelector('#stars-container');
-            if (clonedStars) clonedStars.innerHTML = '';
-
-            const clonedTicks = clone.querySelector('#compass-ticks');
-            if (clonedTicks) clonedTicks.innerHTML = '';
-
-            return '<!DOCTYPE html>\n' + clone.outerHTML;
-        }
-
-        function openMobilePreview() {
-            if (!mobileModal || !mobileFrame) return;
-            mobileFrame.srcdoc = buildMobilePreviewHtml();
-            mobileModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMobilePreview() {
-            if (!mobileModal) return;
-            mobileModal.classList.add('hidden');
-            document.body.style.overflow = '';
-            if (mobileFrame) mobileFrame.srcdoc = '';
-        }
-
-        if (openMobileBtn) {
-            openMobileBtn.addEventListener('click', openMobilePreview);
-        }
-
-        if (closeMobileBtn) {
-            closeMobileBtn.addEventListener('click', closeMobilePreview);
-        }
-
-        if (mobileModal) {
-            mobileModal.addEventListener('click', (e) => {
-                if (e.target === mobileModal) closeMobilePreview();
-            });
-        }
-
-        phoneSizeBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const w = parseInt(btn.getAttribute('data-phone-width'), 10) || 390;
-                if (mobileShell) {
-                    mobileShell.style.width = `${w + 20}px`;
-                }
-                phoneSizeBtns.forEach((b) => {
-                    b.className = 'phone-size-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer';
-                });
-                btn.className = 'phone-size-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/40 transition cursor-pointer';
-            });
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileModal && !mobileModal.classList.contains('hidden')) {
-                closeMobilePreview();
-            }
-        });
-
-        // ==========================================
-        // 9. אתחול ראשוני ולולאת עדכון חיה
+        // 8. אתחול ראשוני ולולאת עדכון חיה
         // ==========================================
         initStars();
         initCompassTicks();
         updateUI();
-        // הפעלה אוטומטית ושקטה של המצפן במכשירים שאינם דורשים אישור (כגון אנדרואיד)
-        startLiveCompass(true);
+        // הפעלה אוטומטית ושקטה של המצפן בטלפונים שאינם דורשים אישור (כגון אנדרואיד)
+        if (isMobileDevice) {
+            startLiveCompass(true);
+        }
 
         // עדכון השעון והמיקום מדי שנייה
         setInterval(updateUI, 1000);
