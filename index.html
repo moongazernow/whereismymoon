@@ -167,29 +167,29 @@
     <div id="stars-container" aria-hidden="true"></div>
 
     <!-- מעטפת ראשית -->
-    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <main class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-8 space-y-4 sm:space-y-6">
 
         <!-- כותרת עליונה: מיקום + תאריך לועזי ועברי + שעון ישראל חי (תמיד בזמן אמת) -->
-        <header class="glass-card rounded-3xl p-5 sm:p-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <header class="glass-card rounded-3xl p-3.5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
                 <!-- כותרת ובחירת מיקום בישראל -->
-                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor">
+                <div class="flex items-center justify-between sm:justify-start gap-2 sm:gap-4">
+                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M 15.2 3.6 A 9 9 0 1 0 15.2 20.4 A 7.4 8.7 0 0 1 15.2 3.6 Z"/>
                             </svg>
                         </div>
-                        <div>
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">הירח בשמי ישראל</h1>
-                            <p class="text-xs sm:text-sm text-slate-400">מבט אסטרונומי מדויק • שעון ישראל (IST/IDT)</p>
+                        <div class="min-w-0">
+                            <h1 class="text-base sm:text-2xl font-extrabold tracking-tight text-white truncate">הירח בשמי ישראל</h1>
+                            <p class="text-[11px] sm:text-sm text-slate-400 truncate">מבט אסטרונומי מדויק • שעון ישראל (IST/IDT)</p>
                         </div>
                     </div>
 
-                    <!-- בורר עיר בישראל -->
-                    <div class="sm:mr-2">
+                    <!-- בורר עיר בישראל (קומפקטי בנייד) -->
+                    <div class="shrink-0 sm:mr-2">
                         <label for="city-select" class="sr-only">בחר מיקום בישראל</label>
-                        <select id="city-select" class="w-full sm:w-auto bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/70 text-slate-100 text-xs sm:text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400/50 transition cursor-pointer">
+                        <select id="city-select" class="w-auto max-w-[126px] sm:max-w-none bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/70 text-slate-100 text-xs sm:text-sm rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 focus:outline-none focus:ring-2 focus:ring-sky-400/50 transition cursor-pointer">
                             <option value="tel_aviv" selected>תל אביב - יפו</option>
                             <option value="jerusalem">ירושלים</option>
                             <option value="haifa">חיפה</option>
@@ -201,215 +201,217 @@
                 </div>
 
                 <!-- תאריך לועזי, תאריך עברי ושעון ישראל בזמן אמת -->
-                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-700/50">
-                    <div class="text-right">
-                        <div id="gregorian-date" class="text-sm sm:text-base font-semibold text-slate-100">--</div>
-                        <div id="hebrew-date" class="text-xs sm:text-sm text-amber-200/90 font-medium">--</div>
+                <div class="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-3 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-700/50">
+                    <div class="text-right min-w-0">
+                        <div id="gregorian-date" class="text-xs sm:text-base font-semibold text-slate-100 leading-snug">--</div>
+                        <div id="hebrew-date" class="text-[11px] sm:text-sm text-amber-200/90 font-medium leading-snug">--</div>
                     </div>
 
-                    <div class="flex items-center gap-3 bg-slate-950/60 border border-slate-700/50 rounded-xl px-3.5 py-2">
-                        <div class="flex items-center gap-1.5">
-                            <span id="live-indicator-dot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-                            <span id="live-indicator-text" class="text-[11px] font-medium text-emerald-300">זמן אמת</span>
+                    <div class="flex flex-col items-center justify-center bg-slate-950/60 border border-slate-700/50 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 shrink-0">
+                        <div class="flex items-center gap-1.5 mb-0.5">
+                            <span id="live-indicator-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 live-dot"></span>
+                            <span id="live-indicator-text" class="text-[10px] sm:text-[11px] font-medium text-emerald-300 leading-none">זמן אמת</span>
                         </div>
-                        <div id="israel-clock" class="text-lg sm:text-xl font-bold tabular-nums tracking-wider text-sky-100" dir="ltr">--:--:--</div>
+                        <div id="israel-clock" class="text-base sm:text-xl font-bold tabular-nums tracking-wider text-sky-100 leading-tight" dir="ltr">--:--:--</div>
                     </div>
                 </div>
             </div>
         </header>
 
-        <!-- כרטיס מופע הירח כעת -->
-        <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-6 relative overflow-hidden">
-            <div class="w-full flex items-start justify-between gap-2 mb-4">
-                <h2 id="phase-section-title" class="text-lg sm:text-xl font-bold text-slate-100">מופע הירח כעת</h2>
-                <span class="sim-active-pill px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0">מצב סימולציה פעיל</span>
-            </div>
+        <!-- במצב מחשב: מופע הירח כעת ומדוע זה מופע הירח כעת מוצגים זה לצד זה -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+            <!-- כרטיס מופע הירח כעת -->
+            <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between">
+                <div class="w-full flex items-start justify-between gap-2 mb-4">
+                    <h2 id="phase-section-title" class="text-lg sm:text-xl font-bold text-slate-100">מופע הירח כעת</h2>
+                    <span class="sim-active-pill px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0">מצב סימולציה פעיל</span>
+                </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <!-- איור SVG מדויק של מופע הירח (חצי הכדור הצפוני - ישראל) -->
-                <div class="md:col-span-5 flex items-center justify-center">
-                    <div class="w-48 h-48 sm:w-56 sm:h-56 moon-aura">
-                        <svg id="moon-phase-svg" viewBox="0 0 200 200" class="w-full h-full">
-                            <defs>
-                                <!-- צד מואר מציאותי בגוון צהוב בהיר -->
-                                <radialGradient id="moonLightGrad" cx="38%" cy="35%" r="68%">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="48%" stop-color="#fefce8"/>
-                                    <stop offset="82%" stop-color="#fef9c3"/>
-                                    <stop offset="100%" stop-color="#f3e8be"/>
-                                </radialGradient>
-                                <!-- צד מוצל עם Earthshine עדין -->
-                                <radialGradient id="moonDarkGrad" cx="50%" cy="50%" r="55%">
-                                    <stop offset="0%" stop-color="#1c2744"/>
-                                    <stop offset="75%" stop-color="#11192f"/>
-                                    <stop offset="100%" stop-color="#090e1c"/>
-                                </radialGradient>
-                                <!-- קליפ עיגול הירח R=90 סביב (100,100) -->
-                                <clipPath id="moonCircleClip">
-                                    <circle cx="100" cy="100" r="90"/>
-                                </clipPath>
-                            </defs>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-4 items-center my-auto">
+                    <!-- איור SVG מדויק של מופע הירח (חצי הכדור הצפוני - ישראל) -->
+                    <div class="md:col-span-5 lg:col-span-6 flex items-center justify-center">
+                        <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-48 lg:h-48 moon-aura">
+                            <svg id="moon-phase-svg" viewBox="0 0 200 200" class="w-full h-full">
+                                <defs>
+                                    <!-- צד מואר מציאותי בגוון צהוב בהיר -->
+                                    <radialGradient id="moonLightGrad" cx="38%" cy="35%" r="68%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="48%" stop-color="#fefce8"/>
+                                        <stop offset="82%" stop-color="#fef9c3"/>
+                                        <stop offset="100%" stop-color="#f3e8be"/>
+                                    </radialGradient>
+                                    <!-- צד מוצל עם Earthshine עדין -->
+                                    <radialGradient id="moonDarkGrad" cx="50%" cy="50%" r="55%">
+                                        <stop offset="0%" stop-color="#1c2744"/>
+                                        <stop offset="75%" stop-color="#11192f"/>
+                                        <stop offset="100%" stop-color="#090e1c"/>
+                                    </radialGradient>
+                                    <!-- קליפ עיגול הירח R=90 סביב (100,100) -->
+                                    <clipPath id="moonCircleClip">
+                                        <circle cx="100" cy="100" r="90"/>
+                                    </clipPath>
+                                </defs>
 
-                            <!-- דיסקת הירח המוצלת (Earthshine) -->
-                            <circle cx="100" cy="100" r="90" fill="url(#moonDarkGrad)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1"/>
+                                <!-- דיסקת הירח המוצלת (Earthshine) -->
+                                <circle cx="100" cy="100" r="90" fill="url(#moonDarkGrad)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1"/>
 
-                            <!-- שכבת ימים ירחיים עדינה בצד המוצל -->
-                            <g clip-path="url(#moonCircleClip)" opacity="0.14" fill="#040712">
-                                <ellipse cx="75" cy="70" rx="22" ry="18" transform="rotate(-18 75 70)"/>
-                                <ellipse cx="128" cy="78" rx="20" ry="24" transform="rotate(12 128 78)"/>
-                                <ellipse cx="104" cy="118" rx="24" ry="16" transform="rotate(-8 104 118)"/>
-                            </g>
-
-                            <!-- הצד המואר הדינמי (מחושב במדויק לכל 4 הרבעים) -->
-                            <g clip-path="url(#moonCircleClip)">
-                                <path id="moon-lit-path" d="" fill="url(#moonLightGrad)"/>
-
-                                <!-- טקסטורת ימים ירחיים (Maria) ומכתשים עדינים -->
-                                <g opacity="0.11" fill="#64748b" style="mix-blend-mode: multiply;">
-                                    <ellipse cx="72" cy="68" rx="22" ry="17" transform="rotate(-15 72 68)"/>
-                                    <ellipse cx="126" cy="76" rx="19" ry="22" transform="rotate(14 126 76)"/>
-                                    <ellipse cx="102" cy="116" rx="21" ry="14" transform="rotate(-10 102 116)"/>
-                                    <circle cx="136" cy="130" r="13"/>
-                                    <circle cx="62" cy="118" r="11"/>
-                                    <circle cx="108" cy="52" r="9"/>
-                                    <circle cx="80" cy="96" r="7"/>
-                                    <circle cx="118" cy="108" r="6"/>
-                                    <circle cx="92" cy="148" r="8"/>
+                                <!-- שכבת ימים ירחיים עדינה בצד המוצל -->
+                                <g clip-path="url(#moonCircleClip)" opacity="0.14" fill="#040712">
+                                    <ellipse cx="75" cy="70" rx="22" ry="18" transform="rotate(-18 75 70)"/>
+                                    <ellipse cx="128" cy="78" rx="20" ry="24" transform="rotate(12 128 78)"/>
+                                    <ellipse cx="104" cy="118" rx="24" ry="16" transform="rotate(-8 104 118)"/>
                                 </g>
-                            </g>
 
-                            <!-- מסגרת היקפית עדינה -->
-                            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(245, 215, 142, 0.24)" stroke-width="1.2"/>
-                        </svg>
+                                <!-- הצד המואר הדינמי (מחושב במדויק לכל 4 הרבעים) -->
+                                <g clip-path="url(#moonCircleClip)">
+                                    <path id="moon-lit-path" d="" fill="url(#moonLightGrad)"/>
+
+                                    <!-- טקסטורת ימים ירחיים (Maria) ומכתשים עדינים -->
+                                    <g opacity="0.11" fill="#64748b" style="mix-blend-mode: multiply;">
+                                        <ellipse cx="72" cy="68" rx="22" ry="17" transform="rotate(-15 72 68)"/>
+                                        <ellipse cx="126" cy="76" rx="19" ry="22" transform="rotate(14 126 76)"/>
+                                        <ellipse cx="102" cy="116" rx="21" ry="14" transform="rotate(-10 102 116)"/>
+                                        <circle cx="136" cy="130" r="13"/>
+                                        <circle cx="62" cy="118" r="11"/>
+                                        <circle cx="108" cy="52" r="9"/>
+                                        <circle cx="80" cy="96" r="7"/>
+                                        <circle cx="118" cy="108" r="6"/>
+                                        <circle cx="92" cy="148" r="8"/>
+                                    </g>
+                                </g>
+
+                                <!-- מסגרת היקפית עדינה -->
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(245, 215, 142, 0.24)" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- פרטי המופע ומגמה (במצב מחשב: מספר הימים מתחת לאחוז השטח המואר) -->
+                    <div class="md:col-span-7 lg:col-span-6 text-center md:text-right space-y-3">
+                        <div>
+                            <h3 id="phase-name" class="text-2xl sm:text-3xl lg:text-2xl font-bold text-amber-100 hidden"></h3>
+                            <div class="mt-1 flex items-center justify-center md:justify-start gap-2">
+                                <span id="phase-trend-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-slate-800/80 border-slate-600/50 text-slate-200">
+                                    --
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5 pt-1">
+                            <div class="bg-slate-950/50 border border-slate-700/40 rounded-2xl p-3 text-center">
+                                <div class="text-xs text-slate-400">אחוז השטח המואר</div>
+                                <div id="illumination-pct" class="text-xl sm:text-2xl font-bold text-sky-200 mt-0.5 tabular-nums">--%</div>
+                            </div>
+                            <div class="bg-slate-950/50 border border-slate-700/40 rounded-2xl p-3 text-center">
+                                <div class="text-xs text-slate-400">מספר הימים מאז מולד הירח</div>
+                                <div id="moon-age" class="text-xl sm:text-2xl font-bold text-amber-200 mt-0.5 tabular-nums">-- ימים</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- פרטי המופע ומגמה -->
-                <div class="md:col-span-7 text-center md:text-right space-y-4">
+            <!-- איור מבט על: מסלול הירח סביב כדור הארץ וכיוון אור השמש -->
+            <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2 mb-3">
                     <div>
-                        <h3 id="phase-name" class="text-2xl sm:text-3xl font-bold text-amber-100 hidden"></h3>
-                        <div class="mt-2 flex items-center justify-center md:justify-start gap-2">
-                            <span id="phase-trend-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-slate-800/80 border-slate-600/50 text-slate-200">
-                                --
-                            </span>
-                        </div>
+                        <h2 id="orbit-section-title" class="text-lg sm:text-xl font-bold text-slate-100">מדוע זה מופע הירח כעת?</h2>
+                        <p class="text-xs text-slate-400">מיקום הירח במסלולו סביב כדור הארץ, מבט מעל הקוטב הצפוני.</p>
                     </div>
-
-                    <div class="grid grid-cols-2 gap-3 pt-1">
-                        <div class="bg-slate-950/50 border border-slate-700/40 rounded-2xl p-3.5 text-center">
-                            <div class="text-xs text-slate-400">אחוז השטח המואר</div>
-                            <div id="illumination-pct" class="text-xl sm:text-2xl font-bold text-sky-200 mt-0.5 tabular-nums">--%</div>
-                        </div>
-                        <div class="bg-slate-950/50 border border-slate-700/40 rounded-2xl p-3.5 text-center">
-                            <div class="text-xs text-slate-400">מספר הימים מאז מולד הירח</div>
-                            <div id="moon-age" class="text-xl sm:text-2xl font-bold text-amber-200 mt-0.5 tabular-nums">-- ימים</div>
-                        </div>
-                    </div>
+                    <span class="sim-active-pill px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0">מצב סימולציה פעיל</span>
                 </div>
-            </div>
-        </section>
 
-        <!-- איור מבט על: מסלול הירח סביב כדור הארץ וכיוון אור השמש -->
-        <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-6">
-            <div class="flex items-start justify-between gap-2 mb-4">
-                <div>
-                    <h2 id="orbit-section-title" class="text-lg sm:text-xl font-bold text-slate-100">מדוע זה מופע הירח כעת?</h2>
-                    <p class="text-xs text-slate-400">מיקום הירח במסלולו סביב כדור הארץ, מבט מעל הקוטב הצפוני.</p>
+                <div class="w-full overflow-hidden my-auto flex items-center justify-center">
+                    <svg id="orbit-diagram-svg" viewBox="114 22 371 256" class="w-full h-auto max-h-[265px]">
+                        <defs>
+                            <!-- זוהר השמש הענקית מימין -->
+                            <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="76%" stop-color="#fef08a" stop-opacity="0.72"/>
+                                <stop offset="90%" stop-color="#f59e0b" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                            </radialGradient>
+                            <!-- פני השמש הענקית מימין -->
+                            <radialGradient id="sunSurfaceGrad" cx="30%" cy="50%" r="70%">
+                                <stop offset="0%" stop-color="#fefce8"/>
+                                <stop offset="45%" stop-color="#fef08a"/>
+                                <stop offset="100%" stop-color="#f59e0b"/>
+                            </radialGradient>
+                            <!-- אוקיינוס כדור הארץ -->
+                            <radialGradient id="earthOceanGrad" cx="65%" cy="45%" r="65%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="65%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#0c4a6e"/>
+                            </radialGradient>
+                            <!-- קליפ עיגול כדור הארץ במרכז (240, 150) -->
+                            <clipPath id="earthCircleClip">
+                                <circle cx="240" cy="150" r="32"/>
+                            </clipPath>
+                            <!-- קליפ עיגול הירח באיור מבט העל -->
+                            <clipPath id="orbitMoonClip">
+                                <circle cx="0" cy="0" r="14"/>
+                            </clipPath>
+                        </defs>
+
+                        <!-- קצה השמש הענקית בצד ימין (קרוב יותר למסלול הירח) -->
+                        <g transform="translate(715, 150)">
+                            <circle cx="0" cy="0" r="315" fill="url(#sunGlowGrad)"/>
+                            <circle cx="0" cy="0" r="280" fill="url(#sunSurfaceGrad)" stroke="#fefce8" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- מסלול ההקפה של הירח סביב כדור הארץ -->
+                        <circle cx="240" cy="150" r="104" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.8" stroke-dasharray="6 5"/>
+
+                        <!-- קשת התקדמות צהובה נגד כיוון השעון ממולד הירח ועד למיקום הנוכחי -->
+                        <path id="orbit-progress-arc" d="" fill="none" stroke="rgba(250, 204, 21, 0.65)" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- 4 חיצי כיוון ברורים נגד כיוון השעון לאורך המסלול -->
+                        <g fill="#cbd5e1" opacity="0.65">
+                            <!-- רבע עליון-ימני (45°) -->
+                            <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 76.5) rotate(-135)"/>
+                            <!-- רבע עליון-שמאלי (135°) -->
+                            <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 76.5) rotate(135)"/>
+                            <!-- רבע תחתון-שמאלי (225°) -->
+                            <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 223.5) rotate(45)"/>
+                            <!-- רבע תחתון-ימני (315°) -->
+                            <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 223.5) rotate(-45)"/>
+                        </g>
+
+                        <!-- קו ראייה מכדור הארץ אל הירח -->
+                        <line id="orbit-sight-line" x1="240" y1="150" x2="344" y2="150" stroke="rgba(125, 211, 252, 0.4)" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+                        <!-- כדור הארץ במרכז (240, 150) בצבעי כחול וירוק כלליים -->
+                        <g>
+                            <circle cx="240" cy="150" r="32" fill="url(#earthOceanGrad)"/>
+                            <!-- צורות יבשות כלליות בירוק -->
+                            <g clip-path="url(#earthCircleClip)" fill="#22c55e" opacity="0.88">
+                                <ellipse cx="228" cy="138" rx="12" ry="8" transform="rotate(-20 228 138)"/>
+                                <ellipse cx="255" cy="142" rx="11" ry="13" transform="rotate(15 255 142)"/>
+                                <ellipse cx="236" cy="166" rx="14" ry="8" transform="rotate(10 236 166)"/>
+                                <circle cx="256" cy="164" r="6"/>
+                            </g>
+                            <!-- חצי כדור הארץ המוצל (צד שמאל, רחוק מהשמש) -->
+                            <g clip-path="url(#earthCircleClip)">
+                                <rect x="208" y="118" width="32" height="64" fill="#020617" opacity="0.62"/>
+                            </g>
+                            <circle cx="240" cy="150" r="32" fill="none" stroke="rgba(125, 211, 252, 0.55)" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- הירח הנע על המסלול (ללא הילה, צידו הימני מואר בצהוב בהיר לכיוון השמש) -->
+                        <g id="orbit-moon-group" transform="translate(344, 150)">
+                            <circle cx="0" cy="0" r="14" fill="#1e293b"/>
+                            <g clip-path="url(#orbitMoonClip)">
+                                <rect x="0" y="-14" width="14" height="28" fill="#fef9c3"/>
+                            </g>
+                            <circle cx="0" cy="0" r="14" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
+                        </g>
+                    </svg>
                 </div>
-                <span class="sim-active-pill px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0">מצב סימולציה פעיל</span>
-            </div>
-
-            <div class="w-full overflow-hidden">
-                <svg id="orbit-diagram-svg" viewBox="105 18 525 264" class="w-full h-auto max-h-[300px]">
-                    <defs>
-                        <!-- זוהר השמש הענקית מימין -->
-                        <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%">
-                            <stop offset="76%" stop-color="#fef08a" stop-opacity="0.72"/>
-                            <stop offset="90%" stop-color="#f59e0b" stop-opacity="0.28"/>
-                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-                        </radialGradient>
-                        <!-- פני השמש הענקית מימין -->
-                        <radialGradient id="sunSurfaceGrad" cx="30%" cy="50%" r="70%">
-                            <stop offset="0%" stop-color="#fefce8"/>
-                            <stop offset="45%" stop-color="#fef08a"/>
-                            <stop offset="100%" stop-color="#f59e0b"/>
-                        </radialGradient>
-                        <!-- אוקיינוס כדור הארץ -->
-                        <radialGradient id="earthOceanGrad" cx="65%" cy="45%" r="65%">
-                            <stop offset="0%" stop-color="#38bdf8"/>
-                            <stop offset="65%" stop-color="#0284c7"/>
-                            <stop offset="100%" stop-color="#0c4a6e"/>
-                        </radialGradient>
-                        <!-- קליפ עיגול כדור הארץ במרכז (240, 150) -->
-                        <clipPath id="earthCircleClip">
-                            <circle cx="240" cy="150" r="32"/>
-                        </clipPath>
-                        <!-- קליפ עיגול הירח באיור מבט העל -->
-                        <clipPath id="orbitMoonClip">
-                            <circle cx="0" cy="0" r="14"/>
-                        </clipPath>
-                    </defs>
-
-                    <!-- קצה השמש הענקית בצד ימין -->
-                    <g transform="translate(855, 150)">
-                        <circle cx="0" cy="0" r="325" fill="url(#sunGlowGrad)"/>
-                        <circle cx="0" cy="0" r="280" fill="url(#sunSurfaceGrad)" stroke="#fefce8" stroke-width="2.5"/>
-                    </g>
-
-                    <!-- מסלול ההקפה של הירח סביב כדור הארץ -->
-                    <circle cx="240" cy="150" r="104" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.8" stroke-dasharray="6 5"/>
-
-                    <!-- קשת התקדמות צהובה נגד כיוון השעון ממולד הירח ועד למיקום הנוכחי -->
-                    <path id="orbit-progress-arc" d="" fill="none" stroke="rgba(250, 204, 21, 0.65)" stroke-width="3" stroke-linecap="round"/>
-
-                    <!-- 4 חיצי כיוון ברורים נגד כיוון השעון לאורך המסלול -->
-                    <g fill="#cbd5e1" opacity="0.65">
-                        <!-- רבע עליון-ימני (45°) -->
-                        <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 76.5) rotate(-135)"/>
-                        <!-- רבע עליון-שמאלי (135°) -->
-                        <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 76.5) rotate(135)"/>
-                        <!-- רבע תחתון-שמאלי (225°) -->
-                        <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 223.5) rotate(45)"/>
-                        <!-- רבע תחתון-ימני (315°) -->
-                        <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 223.5) rotate(-45)"/>
-                    </g>
-
-                    <!-- קו ראייה מכדור הארץ אל הירח -->
-                    <line id="orbit-sight-line" x1="240" y1="150" x2="344" y2="150" stroke="rgba(125, 211, 252, 0.4)" stroke-width="1.4" stroke-dasharray="4 4"/>
-
-                    <!-- כדור הארץ במרכז (240, 150) בצבעי כחול וירוק כלליים -->
-                    <g>
-                        <circle cx="240" cy="150" r="32" fill="url(#earthOceanGrad)"/>
-                        <!-- צורות יבשות כלליות בירוק -->
-                        <g clip-path="url(#earthCircleClip)" fill="#22c55e" opacity="0.88">
-                            <ellipse cx="228" cy="138" rx="12" ry="8" transform="rotate(-20 228 138)"/>
-                            <ellipse cx="255" cy="142" rx="11" ry="13" transform="rotate(15 255 142)"/>
-                            <ellipse cx="236" cy="166" rx="14" ry="8" transform="rotate(10 236 166)"/>
-                            <circle cx="256" cy="164" r="6"/>
-                        </g>
-                        <!-- חצי כדור הארץ המוצל (צד שמאל, רחוק מהשמש) -->
-                        <g clip-path="url(#earthCircleClip)">
-                            <rect x="208" y="118" width="32" height="64" fill="#020617" opacity="0.62"/>
-                        </g>
-                        <circle cx="240" cy="150" r="32" fill="none" stroke="rgba(125, 211, 252, 0.55)" stroke-width="1.5"/>
-                    </g>
-
-                    <!-- הירח הנע על המסלול (צידו הימני תמיד מואר לכיוון השמש) -->
-                    <!-- הירח הנע על המסלול (ללא הילה, צידו הימני מואר בצהוב בהיר לכיוון השמש) -->
-                    <g id="orbit-moon-group" transform="translate(344, 150)">
-                        <circle cx="0" cy="0" r="14" fill="#1e293b"/>
-                        <g clip-path="url(#orbitMoonClip)">
-                            <rect x="0" y="-14" width="14" height="28" fill="#fef9c3"/>
-                        </g>
-                        <circle cx="0" cy="0" r="14" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
-                    </g>
-                </svg>
-            </div>
-        </section>
+            </section>
+        </div>
 
         <!-- כרטיס "היכן אראה את הירח כעת?" (שושנת רוחות ואזימוט) -->
-        <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-6 flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2 mb-5">
+        <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2 mb-4 sm:mb-5">
                 <div>
                     <h2 id="compass-section-title" class="text-lg sm:text-xl font-bold text-slate-100">היכן אראה את הירח כעת?</h2>
                     <p id="compass-section-subtitle" class="text-xs text-slate-400">העזרו במצפן רגיל (או גשו לאתר דרך הטלפון)</p>
@@ -551,22 +553,24 @@
 
                 <!-- פרטי הכיוון והראות -->
                 <div class="md:col-span-7 space-y-4">
-                    <!-- תצוגה כשהירח מעל האופק -->
+                    <!-- תצוגה כשהירח מעל האופק (אזימוט וגובה משולבים בתוך תיבת הכיוון) -->
                     <div id="visible-info-box" class="space-y-4">
-                        <div class="bg-slate-950/50 border border-emerald-500/25 rounded-2xl p-4">
-                            <div class="text-xs text-emerald-300 font-medium">כיוון נוכחי בשמיים</div>
-                            <div id="compass-direction-text" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">--</div>
-                            <p id="compass-instruction" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">--</p>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="bg-slate-950/55 border border-slate-700/40 rounded-2xl p-3.5 text-center">
-                                <div class="text-xs text-slate-400">אזימוט (אם יש לך מצפן)</div>
-                                <div id="azimuth-value" class="text-xl font-bold text-sky-200 mt-0.5 tabular-nums" dir="ltr">--°</div>
+                        <div class="bg-slate-950/50 border border-emerald-500/25 rounded-2xl p-4 space-y-3">
+                            <div>
+                                <div class="text-xs text-emerald-300 font-medium">כיוון נוכחי בשמיים</div>
+                                <div id="compass-direction-text" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">--</div>
+                                <p id="compass-instruction" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">--</p>
                             </div>
-                            <div class="bg-slate-950/55 border border-slate-700/40 rounded-2xl p-3.5 text-center">
-                                <div class="text-xs text-slate-400">גובה מעל האופק</div>
-                                <div id="altitude-value" class="text-xl font-bold text-amber-200 mt-0.5 tabular-nums" dir="ltr">--°</div>
+
+                            <div class="pt-2.5 border-t border-slate-700/50 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-slate-400">אזימוט:</span>
+                                    <span id="azimuth-value" class="font-bold text-sky-200 tabular-nums" dir="ltr">--°</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-slate-400">גובה מעל האופק:</span>
+                                    <span id="altitude-value" class="font-bold text-amber-200 tabular-nums" dir="ltr">--°</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -598,7 +602,7 @@
         </section>
 
         <!-- איור קשת מסלול הירח ממזרח למערב -->
-        <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-6">
+        <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-4 sm:p-6">
             <div class="flex items-start justify-between gap-2 mb-4">
                 <div>
                     <h2 id="arc-section-title" class="text-lg sm:text-xl font-bold text-slate-100">מתי ניתן יהיה לראות את הירח? (לא ניתן לראות אותו כרגע)</h2>
@@ -1317,7 +1321,7 @@
             } else if (altRounded >= 60) {
                 heightDesc = 'גבוה מאוד בשמיים';
             }
-            return `הבט לכיוון ${dir}, ${heightDesc} (כ-${altRounded}° מעל האופק).`;
+            return `הבט לכיוון ${dir}, ${heightDesc}.`;
         }
 
         // ==========================================
@@ -1327,80 +1331,77 @@
         /** יצירת שכבת כוכבים עדינה ברקע */
         function initStars() {
             const container = document.getElementById('stars-container');
-            if (!container || container.childElementCount > 0) return;
-
-            const fragment = document.createDocumentFragment();
-            for (let i = 0; i < 65; i++) {
-                const star = document.createElement('span');
+            if (!container) return;
+            const frag = document.createDocumentFragment();
+            const count = 48;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
                 star.className = 'star';
-                const size = (Math.random() * 2 + 1).toFixed(1);
+                const size = (i % 3 === 0) ? 2.2 : 1.4;
                 star.style.width = `${size}px`;
                 star.style.height = `${size}px`;
-                star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
-                star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
-                star.style.setProperty('--dur', `${(Math.random() * 4 + 2.5).toFixed(1)}s`);
-                star.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
-                fragment.appendChild(star);
+                star.style.left = `${(i * 37 + 13) % 100}%`;
+                star.style.top = `${(i * 53 + 7) % 100}%`;
+                star.style.setProperty('--dur', `${3 + (i % 5)}s`);
+                star.style.setProperty('--delay', `${(i % 7) * 0.4}s`);
+                frag.appendChild(star);
             }
-            container.appendChild(fragment);
+            container.appendChild(frag);
         }
 
-        /** יצירת שנתות וציוני מעלות סביב מעגל שושנת הרוחות */
+        /** יצירת שנתות וציוני מעלות סביב היקף שושנת הרוחות */
         function initCompassTicks() {
-            const group = document.getElementById('compass-ticks');
-            if (!group || group.childElementCount > 0) return;
-
+            const ticksGroup = document.getElementById('compass-ticks');
+            if (!ticksGroup) return;
             const svgNS = 'http://www.w3.org/2000/svg';
-            const cx = 120;
-            const cy = 120;
+            const frag = document.createDocumentFragment();
 
             for (let deg = 0; deg < 360; deg += 5) {
+                const isMajor = deg % 30 === 0;
+                const isMid = deg % 15 === 0;
                 const rad = (deg - 90) * RAD;
-                const isMajor = deg % 45 === 0;
-                const isMedium = deg % 15 === 0;
+                const rOuter = 107;
+                const rInner = isMajor ? 97 : (isMid ? 100 : 103);
 
-                const rOuter = 108;
-                const rInner = isMajor ? 95 : (isMedium ? 99 : 103);
+                const x1 = 120 + rInner * Math.cos(rad);
+                const y1 = 120 + rInner * Math.sin(rad);
+                const x2 = 120 + rOuter * Math.cos(rad);
+                const y2 = 120 + rOuter * Math.sin(rad);
 
                 const line = document.createElementNS(svgNS, 'line');
-                line.setAttribute('x1', (cx + rOuter * Math.cos(rad)).toFixed(2));
-                line.setAttribute('y1', (cy + rOuter * Math.sin(rad)).toFixed(2));
-                line.setAttribute('x2', (cx + rInner * Math.cos(rad)).toFixed(2));
-                line.setAttribute('y2', (cy + rInner * Math.sin(rad)).toFixed(2));
-                line.setAttribute('stroke', isMajor ? 'rgba(226, 232, 240, 0.72)' : (isMedium ? 'rgba(148, 163, 184, 0.45)' : 'rgba(148, 163, 184, 0.25)'));
-                line.setAttribute('stroke-width', isMajor ? '1.6' : '1');
-                group.appendChild(line);
+                line.setAttribute('x1', x1.toFixed(1));
+                line.setAttribute('y1', y1.toFixed(1));
+                line.setAttribute('x2', x2.toFixed(1));
+                line.setAttribute('y2', y2.toFixed(1));
+                line.setAttribute('stroke', isMajor ? 'rgba(226, 232, 240, 0.55)' : 'rgba(148, 163, 184, 0.26)');
+                line.setAttribute('stroke-width', isMajor ? '1.5' : '0.9');
+                frag.appendChild(line);
 
-                // ציוני מעלות כל 45° סביב היקף המעגל
-                if (isMajor) {
-                    const rLabel = 122;
-                    const lx = (cx + rLabel * Math.cos(rad)).toFixed(1);
-                    const ly = (cy + rLabel * Math.sin(rad)).toFixed(1);
-
-                    const labelGroup = document.createElementNS(svgNS, 'g');
-                    labelGroup.setAttribute('class', 'compass-deg-label');
-                    labelGroup.setAttribute('data-cx', lx);
-                    labelGroup.setAttribute('data-cy', ly);
-                    labelGroup.setAttribute('transform', `rotate(0 ${lx} ${ly})`);
-
+                // ציוני מעלות משניים (ללא התנגשות עם אותיות הכיוונים הראשיות צ/מז/ד/מע)
+                if (isMajor && deg % 90 !== 0) {
+                    const rText = 85;
+                    const tx = 120 + rText * Math.cos(rad);
+                    const ty = 120 + rText * Math.sin(rad);
                     const text = document.createElementNS(svgNS, 'text');
-                    text.setAttribute('x', lx);
-                    text.setAttribute('y', ly);
+                    text.setAttribute('x', tx.toFixed(1));
+                    text.setAttribute('y', ty.toFixed(1));
                     text.setAttribute('text-anchor', 'middle');
                     text.setAttribute('dominant-baseline', 'central');
-                    text.setAttribute('fill', deg === 0 ? '#fca5a5' : '#94a3b8');
-                    text.setAttribute('font-size', '10.5');
-                    text.setAttribute('font-weight', deg % 90 === 0 ? '700' : '500');
+                    text.setAttribute('fill', '#94a3b8');
+                    text.setAttribute('font-size', '9.5');
+                    text.setAttribute('font-weight', '600');
+                    text.setAttribute('class', 'compass-deg-label');
+                    text.setAttribute('data-cx', tx.toFixed(1));
+                    text.setAttribute('data-cy', ty.toFixed(1));
                     text.textContent = `${deg}°`;
-
-                    labelGroup.appendChild(text);
-                    group.appendChild(labelGroup);
+                    frag.appendChild(text);
                 }
             }
+            ticksGroup.appendChild(frag);
         }
 
-        /** בניית נתיב SVG מדויק לחלק המואר של הירח (חצי הכדור הצפוני - ישראל) */
-        function buildMoonLitPath(phase, cx, cy, r) {
+        /** בניית נתיב SVG של האזור המואר בירח (מותאם לחצי הכדור הצפוני - ישראל) */
+        function buildMoonLitSvgPath(cx, cy, r, phase) {
             if (phase <= 0.005 || phase >= 0.995) {
                 return '';
             }
@@ -1408,32 +1409,29 @@
                 return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
             }
 
-            const phaseAngle = phase * 2 * PI;
-            const rx = Math.max(0.01, Math.abs(r * Math.cos(phaseAngle)));
+            const rx = r * Math.abs(Math.cos(2 * PI * phase));
             const topY = cy - r;
             const botY = cy + r;
 
             if (phase < 0.5) {
-                // ירח מתמלא: הצד הימני מואר
+                // גדל (מולד -> מלא): צד ימין מואר
                 const termSweep = phase < 0.25 ? 0 : 1;
-                return `M ${cx} ${topY} A ${r} ${r} 0 0 1 ${cx} ${botY} A ${rx.toFixed(3)} ${r} 0 0 ${termSweep} ${cx} ${topY} Z`;
+                return `M ${cx} ${topY} A ${r} ${r} 0 0 1 ${cx} ${botY} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${cx} ${topY} Z`;
             } else {
-                // ירח מתמעט: הצד השמאלי מואר
+                // קטן (מלא -> מולד): צד שמאל מואר
                 const termSweep = phase < 0.75 ? 0 : 1;
-                return `M ${cx} ${topY} A ${r} ${r} 0 0 0 ${cx} ${botY} A ${rx.toFixed(3)} ${r} 0 0 ${termSweep} ${cx} ${topY} Z`;
+                return `M ${cx} ${topY} A ${r} ${r} 0 0 0 ${cx} ${botY} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${cx} ${topY} Z`;
             }
         }
 
-        /** עדכון איור מבט העל: מיקום הירח במסלולו נגד כיוון השעון וקשת ההתקדמות */
-        function updateOrbitDiagram(elongDeg) {
+        /** עדכון איור מבט העל: מיקום הירח במסלול סביב כדור הארץ */
+        function updateOrbitDiagram(phase) {
+            const angle = phase * 2 * PI; // 0 = ימין (כיוון השמש), PI = שמאל (ירח מלא)
+            const r = 104;
             const cx = 240;
             const cy = 150;
-            const r = 104;
-            const rad = elongDeg * RAD;
-
-            // נגד כיוון השעון ממבט מעל הקוטב הצפוני (0° מימין לכיוון השמש)
-            const mx = cx + r * Math.cos(rad);
-            const my = cy - r * Math.sin(rad);
+            const mx = cx + r * Math.cos(angle);
+            const my = cy - r * Math.sin(angle);
 
             const moonGroup = document.getElementById('orbit-moon-group');
             const sightLine = document.getElementById('orbit-sight-line');
@@ -1447,102 +1445,93 @@
                 sightLine.setAttribute('y2', my.toFixed(1));
             }
             if (progressArc) {
-                if (elongDeg < 1.5) {
+                if (phase <= 0.01) {
                     progressArc.setAttribute('d', '');
                 } else {
-                    const clampedDeg = Math.min(359.5, elongDeg);
-                    const cRad = clampedDeg * RAD;
-                    const ax = cx + r * Math.cos(cRad);
-                    const ay = cy - r * Math.sin(cRad);
-                    const largeArc = clampedDeg > 180 ? 1 : 0;
-                    progressArc.setAttribute(
-                        'd',
-                        `M ${cx + r} ${cy} A ${r} ${r} 0 ${largeArc} 0 ${ax.toFixed(2)} ${ay.toFixed(2)}`
-                    );
+                    const largeArc = phase > 0.5 ? 1 : 0;
+                    const startX = cx + r;
+                    const startY = cy;
+                    progressArc.setAttribute('d', `M ${startX} ${startY} A ${r} ${r} 0 ${largeArc} 0 ${mx.toFixed(1)} ${my.toFixed(1)}`);
                 }
             }
         }
 
-        /** יצירת מעבר צבע הדרגתי ועדין בין תכלת (שעות אור) לכהה (שעות חושך) לאורך קשת המסלול */
+        /** עדכון רקע היום/לילה ההדרגתי באיור קשת המסלול */
         function updateArcDayNightGradient(track, lat, lon) {
             const grad = document.getElementById('arcDayNightGrad');
             if (!grad || !track || !track.rise || !track.set) return;
 
-            const startT = track.rise.time.getTime();
-            const endT = track.set.time.getTime();
-            const span = endT - startT;
+            const startMs = track.rise.time.getTime();
+            const endMs = track.set.time.getTime();
+            const span = endMs - startMs;
             if (span <= 0) return;
 
+            const samples = 14;
             const svgNS = 'http://www.w3.org/2000/svg';
-            while (grad.firstChild) {
-                grad.removeChild(grad.firstChild);
-            }
+            const frag = document.createDocumentFragment();
 
-            const steps = 16;
-            for (let i = 0; i <= steps; i++) {
-                const ratio = i / steps;
-                const sampleDate = new Date(startT + ratio * span);
+            for (let i = 0; i <= samples; i++) {
+                const frac = i / samples;
+                const sampleDate = new Date(startMs + frac * span);
                 const sunAlt = getSunAltitude(sampleDate, lat, lon);
+                // מעבר חלק בין דמדומים (-6°) לאור יום (+6°)
+                const daylightFactor = Math.max(0, Math.min(1, (sunAlt + 6) / 12));
 
-                // מעבר חלק בין לילה (-8°) ליום מלא (+8°)
-                const daylightFactor = Math.max(0, Math.min(1, (sunAlt + 8) / 16));
-                const rCol = Math.round(15 + (56 - 15) * daylightFactor);
-                const gCol = Math.round(23 + (189 - 23) * daylightFactor);
-                const bCol = Math.round(42 + (248 - 42) * daylightFactor);
-                const opacity = (0.10 + 0.20 * daylightFactor).toFixed(3);
+                const r = Math.round(15 + (56 - 15) * daylightFactor);
+                const g = Math.round(23 + (189 - 23) * daylightFactor);
+                const b = Math.round(42 + (248 - 42) * daylightFactor);
+                const opacity = (0.10 + 0.16 * daylightFactor).toFixed(2);
 
                 const stop = document.createElementNS(svgNS, 'stop');
-                stop.setAttribute('offset', `${(ratio * 100).toFixed(1)}%`);
-                stop.setAttribute('stop-color', `rgb(${rCol}, ${gCol}, ${bCol})`);
+                stop.setAttribute('offset', `${(frac * 100).toFixed(1)}%`);
+                stop.setAttribute('stop-color', `rgb(${r}, ${g}, ${b})`);
                 stop.setAttribute('stop-opacity', opacity);
-                grad.appendChild(stop);
+                frag.appendChild(stop);
             }
+
+            grad.innerHTML = '';
+            grad.appendChild(frag);
         }
 
         // ==========================================
         // 5. עדכון ממשק המשתמש בזמן אמת ובסימולציה
         // ==========================================
-        const phaseTitle = document.getElementById('phase-section-title');
-        const orbitTitle = document.getElementById('orbit-section-title');
-        const compassTitle = document.getElementById('compass-section-title');
-        const arcTitle = document.getElementById('arc-section-title');
-
-        function getActiveDate() {
-            if (!isSimMode) return new Date();
-            return createIsraelDate(simDayOffset, simMinutesOfDay);
-        }
 
         function updateUI() {
-            const now = new Date();
-            const activeDate = getActiveDate();
+            const realNow = new Date();
             const city = CITIES[currentCityKey] || CITIES.tel_aviv;
 
-            // 1. עדכון כותרת עליונה (תמיד מציגה זמן אמת בישראל)
-            document.getElementById('gregorian-date').textContent = formatGregorianIsrael(now);
-            document.getElementById('hebrew-date').textContent = formatHebrewDateIsrael(now);
-            document.getElementById('israel-clock').textContent = formatTimeIsrael(now, true);
+            // כותרת עליונה: תמיד מציגה את הזמן האמיתי בישראל
+            const gregEl = document.getElementById('gregorian-date');
+            const hebEl = document.getElementById('hebrew-date');
+            const clockEl = document.getElementById('israel-clock');
+            if (gregEl) gregEl.textContent = formatGregorianIsrael(realNow);
+            if (hebEl) hebEl.textContent = formatHebrewDateIsrael(realNow);
+            if (clockEl) clockEl.textContent = formatTimeIsrael(realNow, true);
 
-            // עדכון תאריך ושעה באזור הסימולציה
-            document.getElementById('sim-active-greg').textContent = formatGregorianIsrael(activeDate);
-            document.getElementById('sim-active-heb').textContent = formatHebrewDateIsrael(activeDate);
-            document.getElementById('sim-active-clock').textContent = formatTimeIsrael(activeDate, false);
+            // מועד החישוב הפעיל (זמן אמת או מועד סימולציה)
+            const targetDate = isSimMode ? createIsraelDate(simDayOffset, simMinutesOfDay) : realNow;
 
-            // 2. חישוב מופע הירח ומיקומו
-            const phaseData = getMoonPhaseData(activeDate);
-            const moonPos = getMoonPosition(activeDate, city.lat, city.lon);
+            if (isSimMode) {
+                const simGreg = document.getElementById('sim-active-greg');
+                const simHeb = document.getElementById('sim-active-heb');
+                const simClock = document.getElementById('sim-active-clock');
+                if (simGreg) simGreg.textContent = formatGregorianIsrael(targetDate);
+                if (simHeb) simHeb.textContent = formatHebrewDateIsrael(targetDate);
+                if (simClock) simClock.textContent = formatTimeIsrael(targetDate, false);
+            }
+
+            // חישוב מופע הירח ומיקומו
+            const phaseData = getMoonPhaseData(targetDate);
+            const moonPos = getMoonPosition(targetDate, city.lat, city.lon);
             const isVisible = moonPos.altitude >= HORIZON_ALT_DEG;
 
-            // עדכון איור מופע הירח הראשי והירח שעל קשת המסלול
+            // עדכון כרטיס מופע הירח
             const moonLitPath = document.getElementById('moon-lit-path');
             if (moonLitPath) {
-                moonLitPath.setAttribute('d', buildMoonLitPath(phaseData.phase, 100, 100, 90));
-            }
-            const arcMoonLitPath = document.getElementById('arc-moon-lit-path');
-            if (arcMoonLitPath) {
-                arcMoonLitPath.setAttribute('d', buildMoonLitPath(phaseData.phase, 0, 0, 11));
+                moonLitPath.setAttribute('d', buildMoonLitSvgPath(100, 100, 90, phaseData.phase));
             }
 
-            // שם מופע (מולד ירח / ירח מלא בלבד) ומגמת ההארה
             const phaseNameEl = document.getElementById('phase-name');
             if (phaseNameEl) {
                 if (phaseData.phaseName) {
@@ -1556,263 +1545,257 @@
 
             const trendBadge = document.getElementById('phase-trend-badge');
             if (trendBadge) {
-                if (phaseData.isWaxing) {
-                    trendBadge.textContent = 'הולך וגדל לקראת ירח מלא';
-                    trendBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border bg-amber-400/15 border-amber-300/35 text-amber-200';
-                } else {
-                    trendBadge.textContent = 'הולך וקטן לקראת מולד ירח חדש';
-                    trendBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border bg-sky-400/15 border-sky-300/35 text-sky-200';
-                }
+                trendBadge.textContent = phaseData.isWaxing
+                    ? 'הולך וגדל לקראת ירח מלא'
+                    : 'הולך וקטן לקראת מולד ירח חדש';
             }
 
-            document.getElementById('illumination-pct').textContent = `${Math.round(phaseData.illumination * 100)}%`;
-            document.getElementById('moon-age').textContent = `${phaseData.age.toFixed(1)} ימים`;
+            const illumEl = document.getElementById('illumination-pct');
+            const ageEl = document.getElementById('moon-age');
+            if (illumEl) illumEl.textContent = `${Math.round(phaseData.illumination * 100)}%`;
+            if (ageEl) ageEl.textContent = `${phaseData.age.toFixed(1)} ימים`;
 
-            // 3. עדכון איור מבט העל
-            updateOrbitDiagram(phaseData.elongDeg);
+            // עדכון איור מבט העל
+            updateOrbitDiagram(phaseData.phase);
 
-            // 4. חישוב מסלול קרוב ומועדי ירח מלא/חדש (עם מטמון לביצועים חלקים)
-            const heavyKey = `${currentCityKey}_${isSimMode ? 'sim' : 'live'}_${Math.floor(activeDate.getTime() / (5 * 60000))}_${isVisible ? 'up' : 'dn'}`;
+            // חישוב מסלול זריחה/שיא/שקיעה (עם מטמון כל דקה או בשינוי עיר/מצב)
+            const bucketMin = Math.floor(targetDate.getTime() / 60000);
+            const heavyKey = `${currentCityKey}_${isVisible ? 'up' : 'dn'}_${bucketMin}`;
             if (heavyKey !== lastHeavyCalcKey || !cachedTrack) {
-                cachedTrack = findUpcomingLunarTrack(activeDate, city.lat, city.lon);
+                cachedTrack = findUpcomingLunarTrack(targetDate, city.lat, city.lon);
                 lastHeavyCalcKey = heavyKey;
             }
             const track = cachedTrack;
 
-            const phaseEventsKey = `${Math.floor(now.getTime() / (15 * 60000))}`;
-            if (phaseEventsKey !== lastPhaseEventsKey || !cachedNextFull || !cachedNextNew) {
-                cachedNextFull = findNextLunarPhase(now, 180);
-                cachedNextNew = findNextLunarPhase(now, 0);
-                lastPhaseEventsKey = phaseEventsKey;
-            }
-
-            // 5. כותרות דינמיות לשושנת הרוחות ולקשת המסלול
-            if (compassTitle) {
-                if (isSimMode) {
-                    compassTitle.textContent = isVisible
-                        ? 'היכן אראה את הירח במועד שנבחר?'
-                        : 'לא ניתן לראות את הירח במועד שנבחר';
-                } else {
-                    compassTitle.textContent = isVisible
-                        ? 'היכן אראה את הירח כעת?'
-                        : 'לא ניתן לראות את הירח כעת';
-                }
-            }
-
-            if (arcTitle) {
-                if (isSimMode) {
-                    arcTitle.textContent = 'מסלול הירח במועד שנבחר';
-                } else {
-                    arcTitle.textContent = isVisible
-                        ? 'מסלול הירח כעת, ממזרח למערב'
-                        : 'מתי ניתן יהיה לראות את הירח? (לא ניתן לראות אותו כרגע)';
-                }
-            }
-
-            // 6. עדכון שושנת הרוחות ותיבות המידע
+            // עדכון כרטיס שושנת הרוחות
+            const compassTitle = document.getElementById('compass-section-title');
+            const compassWrap = document.getElementById('compass-visual-wrap');
+            const compassPointer = document.getElementById('compass-pointer');
             const visibleBox = document.getElementById('visible-info-box');
             const hiddenBox = document.getElementById('hidden-info-box');
-            const compassPointer = document.getElementById('compass-pointer');
-            const compassVisualWrap = document.getElementById('compass-visual-wrap');
 
-            if (compassVisualWrap) {
-                compassVisualWrap.style.opacity = isVisible ? '1' : '0.48';
+            const displayAz = isVisible ? moonPos.azimuth : (track && track.rise ? track.rise.azimuth : moonPos.azimuth);
+            if (compassPointer) {
+                compassPointer.setAttribute('transform', `rotate(${displayAz.toFixed(1)} 120 120)`);
             }
 
             if (isVisible) {
-                visibleBox.classList.remove('hidden');
-                hiddenBox.classList.add('hidden');
+                if (compassTitle) compassTitle.textContent = 'היכן אראה את הירח כעת?';
+                if (compassWrap) compassWrap.style.opacity = '1';
+                if (visibleBox) visibleBox.classList.remove('hidden');
+                if (hiddenBox) hiddenBox.classList.add('hidden');
 
-                document.getElementById('compass-direction-text').textContent = getCompassDirectionHebrew(moonPos.azimuth);
-                document.getElementById('compass-instruction').textContent = getMoonDirectionInstruction(moonPos.azimuth, moonPos.altitude);
-                document.getElementById('azimuth-value').textContent = `${Math.round(moonPos.azimuth)}°`;
-                document.getElementById('altitude-value').textContent = `${Math.round(moonPos.altitude)}°`;
+                const dirText = document.getElementById('compass-direction-text');
+                const instrText = document.getElementById('compass-instruction');
+                const azValEl = document.getElementById('azimuth-value');
+                const altValEl = document.getElementById('altitude-value');
 
-                if (compassPointer) {
-                    compassPointer.setAttribute('transform', `rotate(${moonPos.azimuth.toFixed(1)} 120 120)`);
-                    compassPointer.style.opacity = '1';
-                }
+                if (dirText) dirText.textContent = getCompassDirectionHebrew(moonPos.azimuth);
+                if (instrText) instrText.textContent = getMoonDirectionInstruction(moonPos.azimuth, moonPos.altitude);
+                if (azValEl) azValEl.textContent = `${Math.round(moonPos.azimuth)}°`;
+                if (altValEl) altValEl.textContent = `${Math.round(moonPos.altitude)}°`;
             } else {
-                visibleBox.classList.add('hidden');
-                hiddenBox.classList.remove('hidden');
+                if (compassTitle) compassTitle.textContent = 'לא ניתן לראות את הירח כעת';
+                if (compassWrap) compassWrap.style.opacity = '0.45';
+                if (visibleBox) visibleBox.classList.add('hidden');
+                if (hiddenBox) hiddenBox.classList.remove('hidden');
+
+                const nextRiseInline = document.getElementById('next-rise-inline');
+                const nextRiseDirInline = document.getElementById('next-rise-dir-inline');
+                const hiddenRiseAz = document.getElementById('hidden-rise-az');
+                const hiddenAltVal = document.getElementById('hidden-alt-value');
 
                 if (track && track.rise) {
-                    const riseTag = getRelativeDayTag(track.rise.time, activeDate);
-                    document.getElementById('next-rise-inline').textContent = `${formatTimeIsrael(track.rise.time)}${riseTag}`;
-                    document.getElementById('next-rise-dir-inline').textContent = getCompassDirectionHebrew(track.rise.azimuth);
-                    document.getElementById('hidden-rise-az').textContent = `${Math.round(track.rise.azimuth)}°`;
-
-                    if (compassPointer) {
-                        compassPointer.setAttribute('transform', `rotate(${track.rise.azimuth.toFixed(1)} 120 120)`);
-                        compassPointer.style.opacity = '0.45';
+                    if (nextRiseInline) {
+                        nextRiseInline.textContent = `${formatTimeIsrael(track.rise.time)}${getRelativeDayTag(track.rise.time, targetDate)}`;
                     }
-                } else {
-                    document.getElementById('next-rise-inline').textContent = '--:--';
-                    document.getElementById('next-rise-dir-inline').textContent = '--';
-                    document.getElementById('hidden-rise-az').textContent = '--°';
-                    if (compassPointer) {
-                        compassPointer.style.opacity = '0.25';
+                    if (nextRiseDirInline) {
+                        nextRiseDirInline.textContent = getCompassDirectionHebrew(track.rise.azimuth);
+                    }
+                    if (hiddenRiseAz) {
+                        hiddenRiseAz.textContent = `${Math.round(track.rise.azimuth)}°`;
                     }
                 }
-
-                document.getElementById('hidden-alt-value').textContent = `${Math.round(moonPos.altitude)}°`;
+                if (hiddenAltVal) {
+                    hiddenAltVal.textContent = `${Math.round(moonPos.altitude)}°`;
+                }
             }
 
-            // עדכון קשת "מסלול הירח"
+            // עדכון איור קשת מסלול הירח בשמיים
+            const arcTitle = document.getElementById('arc-section-title');
+            if (arcTitle) {
+                arcTitle.textContent = isVisible
+                    ? 'מסלול הירח כעת, ממזרח למערב'
+                    : 'מתי ניתן יהיה לראות את הירח? (לא ניתן לראות אותו כרגע)';
+            }
+
             if (track) {
                 updateArcDayNightGradient(track, city.lat, city.lon);
 
-                if (track.rise) {
-                    const riseTag = getRelativeDayTag(track.rise.time, activeDate);
-                    const riseTimeStr = `${formatTimeIsrael(track.rise.time)}${riseTag}`;
-                    const riseAzStr = `אזימוט ${Math.round(track.rise.azimuth)}°`;
-                    document.getElementById('arc-rise-time').textContent = riseTimeStr;
-                    document.getElementById('arc-rise-dir').textContent = riseAzStr;
-                    document.getElementById('mob-rise-time').textContent = riseTimeStr;
-                    document.getElementById('mob-rise-dir').textContent = riseAzStr;
-                } else {
-                    document.getElementById('arc-rise-time').textContent = '--:--';
-                    document.getElementById('arc-rise-dir').textContent = '--';
-                    document.getElementById('mob-rise-time').textContent = '--:--';
-                    document.getElementById('mob-rise-dir').textContent = '--';
-                }
+                const riseTimeStr = track.rise ? `${formatTimeIsrael(track.rise.time)}${getRelativeDayTag(track.rise.time, targetDate)}` : '--:--';
+                const riseAzStr = track.rise ? `אזימוט ${Math.round(track.rise.azimuth)}°` : '--';
+                const transitTimeStr = track.transit ? `${formatTimeIsrael(track.transit.time)}${getRelativeDayTag(track.transit.time, targetDate)}` : '--:--';
+                const transitMetaStr = track.transit ? `גובה ${Math.round(track.transit.altitude)}°` : '--';
+                const setTimeStr = track.set ? `${formatTimeIsrael(track.set.time)}${getRelativeDayTag(track.set.time, targetDate)}` : '--:--';
+                const setAzStr = track.set ? `אזימוט ${Math.round(track.set.azimuth)}°` : '--';
 
-                if (track.transit) {
-                    const transitTag = getRelativeDayTag(track.transit.time, activeDate);
-                    const transitTimeStr = `${formatTimeIsrael(track.transit.time)}${transitTag}`;
-                    const transitMetaStr = `גובה ${Math.round(track.transit.altitude)}°`;
-                    document.getElementById('arc-transit-time').textContent = transitTimeStr;
-                    document.getElementById('arc-transit-meta').textContent = transitMetaStr;
-                    document.getElementById('mob-transit-time').textContent = transitTimeStr;
-                    document.getElementById('mob-transit-meta').textContent = transitMetaStr;
-                } else {
-                    document.getElementById('arc-transit-time').textContent = '--:--';
-                    document.getElementById('arc-transit-meta').textContent = 'גובה --°';
-                    document.getElementById('mob-transit-time').textContent = '--:--';
-                    document.getElementById('mob-transit-meta').textContent = 'גובה --°';
-                }
+                // תוויות שולחן עבודה בתוך SVG
+                const arcRiseTime = document.getElementById('arc-rise-time');
+                const arcRiseDir = document.getElementById('arc-rise-dir');
+                const arcTransitTime = document.getElementById('arc-transit-time');
+                const arcTransitMeta = document.getElementById('arc-transit-meta');
+                const arcSetTime = document.getElementById('arc-set-time');
+                const arcSetDir = document.getElementById('arc-set-dir');
 
-                if (track.set) {
-                    const setTag = getRelativeDayTag(track.set.time, activeDate);
-                    const setTimeStr = `${formatTimeIsrael(track.set.time)}${setTag}`;
-                    const setAzStr = `אזימוט ${Math.round(track.set.azimuth)}°`;
-                    document.getElementById('arc-set-time').textContent = setTimeStr;
-                    document.getElementById('arc-set-dir').textContent = setAzStr;
-                    document.getElementById('mob-set-time').textContent = setTimeStr;
-                    document.getElementById('mob-set-dir').textContent = setAzStr;
-                } else {
-                    document.getElementById('arc-set-time').textContent = '--:--';
-                    document.getElementById('arc-set-dir').textContent = '--';
-                    document.getElementById('mob-set-time').textContent = '--:--';
-                    document.getElementById('mob-set-dir').textContent = '--';
-                }
+                if (arcRiseTime) arcRiseTime.textContent = riseTimeStr;
+                if (arcRiseDir) arcRiseDir.textContent = riseAzStr;
+                if (arcTransitTime) arcTransitTime.textContent = transitTimeStr;
+                if (arcTransitMeta) arcTransitMeta.textContent = transitMetaStr;
+                if (arcSetTime) arcSetTime.textContent = setTimeStr;
+                if (arcSetDir) arcSetDir.textContent = setAzStr;
 
-                // מיקום הירח הנוכחי על קשת ה-Bézier הריבועית (P0=690,230; P1=400,-20; P2=110,230)
-                const arcMoonEl = document.getElementById('arc-current-moon');
-                const arcMoonLabelEl = document.getElementById('arc-current-moon-label');
-                const arcBelowEl = document.getElementById('arc-below-horizon');
-                const arcBelowTextEl = document.getElementById('arc-below-horizon-text');
+                // כרטיסיות נייד מתחת לאיור
+                const mobRiseTime = document.getElementById('mob-rise-time');
+                const mobRiseDir = document.getElementById('mob-rise-dir');
+                const mobTransitTime = document.getElementById('mob-transit-time');
+                const mobTransitMeta = document.getElementById('mob-transit-meta');
+                const mobSetTime = document.getElementById('mob-set-time');
+                const mobSetDir = document.getElementById('mob-set-dir');
 
-                if (arcMoonLabelEl) {
-                    arcMoonLabelEl.textContent = isSimMode ? formatTimeIsrael(activeDate, false) : 'כעת';
+                if (mobRiseTime) mobRiseTime.textContent = riseTimeStr;
+                if (mobRiseDir) mobRiseDir.textContent = riseAzStr;
+                if (mobTransitTime) mobTransitTime.textContent = transitTimeStr;
+                if (mobTransitMeta) mobTransitMeta.textContent = transitMetaStr;
+                if (mobSetTime) mobSetTime.textContent = setTimeStr;
+                if (mobSetDir) mobSetDir.textContent = setAzStr;
+            }
+
+            // מיקום הירח הנע על הקשת (עקומת בזייה ריבועית: P0=(690,230), P1=(400,-20), P2=(110,230))
+            const arcMoonGroup = document.getElementById('arc-current-moon');
+            const arcMoonLitPath = document.getElementById('arc-moon-lit-path');
+            const arcMoonLabel = document.getElementById('arc-current-moon-label');
+            const arcBelowHorizon = document.getElementById('arc-below-horizon');
+            const arcBelowHorizonText = document.getElementById('arc-below-horizon-text');
+
+            if (isVisible && track && track.rise && track.set) {
+                const startMs = track.rise.time.getTime();
+                const endMs = track.set.time.getTime();
+                const t = endMs > startMs
+                    ? Math.max(0, Math.min(1, (targetDate.getTime() - startMs) / (endMs - startMs)))
+                    : 0.5;
+
+                const oneMinusT = 1 - t;
+                const bx = (oneMinusT * oneMinusT * 690) + (2 * oneMinusT * t * 400) + (t * t * 110);
+                const by = (oneMinusT * oneMinusT * 230) + (2 * oneMinusT * t * (-20)) + (t * t * 230);
+
+                if (arcMoonGroup) {
+                    arcMoonGroup.style.display = 'block';
+                    arcMoonGroup.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
                 }
-                if (arcBelowTextEl) {
-                    arcBelowTextEl.textContent = isSimMode
+                if (arcMoonLitPath) {
+                    arcMoonLitPath.setAttribute('d', buildMoonLitSvgPath(0, 0, 11, phaseData.phase));
+                }
+                if (arcMoonLabel) {
+                    arcMoonLabel.textContent = isSimMode ? formatTimeIsrael(targetDate, false) : 'כעת';
+                }
+                if (arcBelowHorizon) {
+                    arcBelowHorizon.style.display = 'none';
+                }
+            } else {
+                if (arcMoonGroup) arcMoonGroup.style.display = 'none';
+                if (arcBelowHorizon) arcBelowHorizon.style.display = 'block';
+                if (arcBelowHorizonText) {
+                    arcBelowHorizonText.textContent = isSimMode
                         ? 'הירח נמצא מתחת לקו האופק'
                         : 'הירח נמצא כעת מתחת לקו האופק';
                 }
-
-                if (isVisible && track.rise && track.set) {
-                    const totalSpan = track.set.time.getTime() - track.rise.time.getTime();
-                    const elapsed = activeDate.getTime() - track.rise.time.getTime();
-                    const t = totalSpan > 0 ? Math.max(0, Math.min(1, elapsed / totalSpan)) : 0.5;
-                    const omt = 1 - t;
-                    const bx = omt * omt * 690 + 2 * omt * t * 400 + t * t * 110;
-                    const by = omt * omt * 230 + 2 * omt * t * (-20) + t * t * 230;
-
-                    arcMoonEl.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
-                    arcMoonEl.style.display = 'block';
-                    arcBelowEl.style.display = 'none';
-                } else {
-                    arcMoonEl.style.display = 'none';
-                    arcBelowEl.style.display = 'block';
-                }
             }
 
-            // עדכון מועדי הירח המלא הבא והירח החדש הבא (תאריך בלבד ללא שעה)
-            if (cachedNextFull) {
-                document.getElementById('next-full-greg').textContent = formatGregorianIsrael(cachedNextFull);
-                document.getElementById('next-full-heb').textContent = formatHebrewDateIsrael(cachedNextFull);
-                document.getElementById('next-full-countdown').textContent = formatCountdownDays(cachedNextFull, now);
+            // עדכון מועדי הירח המלא והירח החדש הבאים (לפי זמן אמת, תאריך בלבד)
+            const phaseEventsKey = Math.floor(realNow.getTime() / (15 * 60000)).toString();
+            if (phaseEventsKey !== lastPhaseEventsKey || !cachedNextFull || !cachedNextNew) {
+                cachedNextFull = findNextLunarPhase(realNow, 180);
+                cachedNextNew = findNextLunarPhase(realNow, 0);
+                lastPhaseEventsKey = phaseEventsKey;
             }
-            if (cachedNextNew) {
-                document.getElementById('next-new-greg').textContent = formatGregorianIsrael(cachedNextNew);
-                document.getElementById('next-new-heb').textContent = formatHebrewDateIsrael(cachedNextNew);
-                document.getElementById('next-new-countdown').textContent = formatCountdownDays(cachedNextNew, now);
-            }
+
+            const nextFullCountdown = document.getElementById('next-full-countdown');
+            const nextFullGreg = document.getElementById('next-full-greg');
+            const nextFullHeb = document.getElementById('next-full-heb');
+            if (nextFullCountdown) nextFullCountdown.textContent = formatCountdownDays(cachedNextFull, realNow);
+            if (nextFullGreg) nextFullGreg.textContent = formatGregorianIsrael(cachedNextFull);
+            if (nextFullHeb) nextFullHeb.textContent = formatHebrewDateIsrael(cachedNextFull);
+
+            const nextNewCountdown = document.getElementById('next-new-countdown');
+            const nextNewGreg = document.getElementById('next-new-greg');
+            const nextNewHeb = document.getElementById('next-new-heb');
+            if (nextNewCountdown) nextNewCountdown.textContent = formatCountdownDays(cachedNextNew, realNow);
+            if (nextNewGreg) nextNewGreg.textContent = formatGregorianIsrael(cachedNextNew);
+            if (nextNewHeb) nextNewHeb.textContent = formatHebrewDateIsrael(cachedNextNew);
         }
 
         // ==========================================
-        // 6. בקרת סימולציה, סמנים ומלבן מרחף
+        // 6. אירועי בחירת עיר וסימולציה
         // ==========================================
-        const citySelect = document.getElementById('city-select');
+        const citySelectEl = document.getElementById('city-select');
+        if (citySelectEl) {
+            citySelectEl.addEventListener('change', (e) => {
+                currentCityKey = e.target.value;
+                lastHeavyCalcKey = '';
+                updateUI();
+            });
+        }
+
+        const simSectionEl = document.getElementById('sim-section');
         const toggleSimBtn = document.getElementById('toggle-sim-btn');
         const toggleSimBtnText = document.getElementById('toggle-sim-btn-text');
+        const simDatetimeBox = document.getElementById('sim-datetime-box');
+        const simActiveControls = document.getElementById('sim-active-controls');
+        const simMinimizeBtn = document.getElementById('sim-minimize-btn');
+        const simMinimizeText = document.getElementById('sim-minimize-text');
         const simPanel = document.getElementById('sim-panel');
         const resetSimBtn = document.getElementById('reset-sim-btn');
         const simTimeSlider = document.getElementById('sim-time-slider');
-        const simDaySlider = document.getElementById('sim-day-slider');
         const simTimeLabel = document.getElementById('sim-time-label');
-        const simDayLabel = document.getElementById('sim-day-offset-label');
-        const simStatusBadge = document.getElementById('sim-status-badge');
-        const simHeaderRow = document.getElementById('sim-header-row');
-        const simDatetimeBox = document.getElementById('sim-datetime-box');
-        const simActiveControls = document.getElementById('sim-active-controls');
-        const simSection = document.getElementById('sim-section');
-        const simMinimizeBtn = document.getElementById('sim-minimize-btn');
-        const simMinimizeText = document.getElementById('sim-minimize-text');
+        const simDaySlider = document.getElementById('sim-day-slider');
+        const simDayOffsetLabel = document.getElementById('sim-day-offset-label');
 
-        function updateSimSliderLabels() {
-            const h = String(Math.floor(simMinutesOfDay / 60)).padStart(2, '0');
-            const m = String(simMinutesOfDay % 60).padStart(2, '0');
-            if (simTimeLabel) simTimeLabel.textContent = `${h}:${m}`;
-
-            if (simDayLabel) {
-                if (simDayOffset === 0) simDayLabel.textContent = 'היום';
-                else if (simDayOffset === 1) simDayLabel.textContent = 'מחר';
-                else if (simDayOffset === -1) simDayLabel.textContent = 'אתמול';
-                else if (simDayOffset > 1) simDayLabel.textContent = `בעוד ${simDayOffset} ימים`;
-                else simDayLabel.textContent = `לפני ${Math.abs(simDayOffset)} ימים`;
-            }
+        function formatMinutesToHHMM(mins) {
+            const h = String(Math.floor(mins / 60)).padStart(2, '0');
+            const m = String(mins % 60).padStart(2, '0');
+            return `${h}:${m}`;
         }
 
-        function syncSlidersToNow() {
-            const p = getIsraelParts(new Date());
+        function formatDayOffsetLabel(offset) {
+            if (offset === 0) return 'היום';
+            if (offset === 1) return 'מחר';
+            if (offset === -1) return 'אתמול';
+            if (offset > 1) return `בעוד ${offset} ימים`;
+            return `לפני ${Math.abs(offset)} ימים`;
+        }
+
+        function syncSimControlsToNow() {
+            const parts = getIsraelParts(new Date());
+            const roundedMins = Math.min(1435, Math.floor((parts.hour * 60 + parts.minute) / 5) * 5);
             simDayOffset = 0;
-            simMinutesOfDay = Math.min(1435, Math.round((p.hour * 60 + p.minute) / 5) * 5);
-            if (simDaySlider) simDaySlider.value = String(simDayOffset);
+            simMinutesOfDay = roundedMins;
+
             if (simTimeSlider) simTimeSlider.value = String(simMinutesOfDay);
-            updateSimSliderLabels();
+            if (simTimeLabel) simTimeLabel.textContent = formatMinutesToHHMM(simMinutesOfDay);
+            if (simDaySlider) simDaySlider.value = '0';
+            if (simDayOffsetLabel) simDayOffsetLabel.textContent = 'היום';
         }
 
-        function setSimMinimized(minimized) {
-            isSimMinimized = minimized;
-            if (simSection) {
-                simSection.classList.toggle('sim-minimized', minimized);
-            }
-            if (simMinimizeText) {
-                simMinimizeText.textContent = minimized ? 'הרחב סמנים' : 'מזער';
-            }
-        }
-
-        function setSimMode(active) {
+        function setSimulationMode(active) {
             isSimMode = active;
+            isSimMinimized = false;
             document.body.classList.toggle('sim-mode-active', active);
-            if (simPanel) simPanel.classList.toggle('hidden', !active);
+            if (simSectionEl) simSectionEl.classList.remove('sim-minimized');
+            if (simMinimizeText) simMinimizeText.textContent = 'מזער';
 
             if (active) {
-                syncSlidersToNow();
-                if (simHeaderRow) simHeaderRow.className = 'flex flex-wrap items-start justify-between gap-2.5';
+                syncSimControlsToNow();
+                if (toggleSimBtnText) toggleSimBtnText.textContent = 'סגור סימולציה וחזור לזמן אמת';
                 if (simDatetimeBox) {
                     simDatetimeBox.classList.remove('hidden');
                     simDatetimeBox.classList.add('flex');
@@ -1821,15 +1804,9 @@
                     simActiveControls.classList.remove('hidden');
                     simActiveControls.classList.add('flex');
                 }
-                toggleSimBtnText.textContent = 'כיבוי סימולציה';
-                simStatusBadge.textContent = 'מצב סימולציה פעיל';
-                simStatusBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0';
-                setSimMinimized(false);
-                if (phaseTitle) phaseTitle.textContent = 'מופע הירח במועד שנבחר';
-                if (orbitTitle) orbitTitle.textContent = 'מדוע זה מופע הירח במועד שנבחר?';
-                if (arcTitle) arcTitle.textContent = 'מסלול הירח במועד שנבחר';
+                if (simPanel) simPanel.classList.remove('hidden');
             } else {
-                if (simHeaderRow) simHeaderRow.className = 'flex flex-wrap items-center justify-center gap-2.5';
+                if (toggleSimBtnText) toggleSimBtnText.textContent = 'סימולציה: אני רוצה לראות את הירח במועד אחר';
                 if (simDatetimeBox) {
                     simDatetimeBox.classList.add('hidden');
                     simDatetimeBox.classList.remove('flex');
@@ -1838,35 +1815,30 @@
                     simActiveControls.classList.add('hidden');
                     simActiveControls.classList.remove('flex');
                 }
-                toggleSimBtnText.textContent = 'סימולציה: אני רוצה לראות את הירח במועד אחר';
-                setSimMinimized(false);
-                if (phaseTitle) phaseTitle.textContent = 'מופע הירח כעת';
-                if (orbitTitle) orbitTitle.textContent = 'מדוע זה מופע הירח כעת?';
+                if (simPanel) simPanel.classList.add('hidden');
             }
 
             lastHeavyCalcKey = '';
             updateUI();
         }
 
-        if (citySelect) {
-            citySelect.addEventListener('change', (e) => {
-                currentCityKey = e.target.value;
-                lastHeavyCalcKey = '';
-                updateUI();
+        if (toggleSimBtn) {
+            toggleSimBtn.addEventListener('click', () => {
+                setSimulationMode(!isSimMode);
             });
         }
 
-        if (toggleSimBtn) {
-            toggleSimBtn.addEventListener('click', () => setSimMode(!isSimMode));
-        }
-
         if (simMinimizeBtn) {
-            simMinimizeBtn.addEventListener('click', () => setSimMinimized(!isSimMinimized));
+            simMinimizeBtn.addEventListener('click', () => {
+                isSimMinimized = !isSimMinimized;
+                if (simSectionEl) simSectionEl.classList.toggle('sim-minimized', isSimMinimized);
+                if (simMinimizeText) simMinimizeText.textContent = isSimMinimized ? 'הרחב' : 'מזער';
+            });
         }
 
         if (resetSimBtn) {
             resetSimBtn.addEventListener('click', () => {
-                syncSlidersToNow();
+                syncSimControlsToNow();
                 lastHeavyCalcKey = '';
                 updateUI();
             });
@@ -1875,7 +1847,8 @@
         if (simTimeSlider) {
             simTimeSlider.addEventListener('input', (e) => {
                 simMinutesOfDay = parseInt(e.target.value, 10) || 0;
-                updateSimSliderLabels();
+                if (simTimeLabel) simTimeLabel.textContent = formatMinutesToHHMM(simMinutesOfDay);
+                lastHeavyCalcKey = '';
                 updateUI();
             });
         }
@@ -1883,27 +1856,26 @@
         if (simDaySlider) {
             simDaySlider.addEventListener('input', (e) => {
                 simDayOffset = parseInt(e.target.value, 10) || 0;
-                updateSimSliderLabels();
+                if (simDayOffsetLabel) simDayOffsetLabel.textContent = formatDayOffsetLabel(simDayOffset);
                 lastHeavyCalcKey = '';
                 updateUI();
             });
         }
 
         // ==========================================
-        // 7. מצפן חי מבוסס חיישני טלפון נייד
+        // 7. מצפן חי לטלפון הנייד (חיישני כיוון / ג'יירוסקופ)
         // ==========================================
-        const compassDialEl = document.getElementById('compass-dial');
-        const compassLubberEl = document.getElementById('compass-lubber-mark');
+        const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '')
+            || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+
         const compassSectionSubtitle = document.getElementById('compass-section-subtitle');
         const liveCompassControls = document.getElementById('live-compass-controls');
-        const toggleLiveCompassBtn = document.getElementById('toggle-live-compass-btn');
+        const compassDialEl = document.getElementById('compass-dial');
+        const compassLubberEl = document.getElementById('compass-lubber-mark');
+        const liveCompassStatus = document.getElementById('live-compass-status');
         const liveCompassBtnText = document.getElementById('live-compass-btn-text');
         const liveCompassHorizontalNote = document.getElementById('live-compass-horizontal-note');
-        const liveCompassStatus = document.getElementById('live-compass-status');
-
-        // זיהוי טלפון נייד/מכשיר מגע (במחשב הכפתור נשאר מוסתר)
-        const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        const toggleLiveCompassBtn = document.getElementById('toggle-live-compass-btn');
 
         if (isMobileDevice) {
             if (compassSectionSubtitle) {
@@ -1912,6 +1884,73 @@
             if (liveCompassControls) {
                 liveCompassControls.classList.remove('hidden');
                 liveCompassControls.classList.add('flex');
+            }
+        }
+
+        /** חילוץ זווית הכיוון (0-360° מצפון) מחיישני הכיוון של iOS ואנדרואיד */
+        function extractCompassHeading(event) {
+            if (!event) return null;
+
+            // iOS Safari מספק ישירות כיוון מצפן אמיתי ביחס לצפון
+            if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
+                return ((event.webkitCompassHeading % 360) + 360) % 360;
+            }
+
+            // אנדרואיד / תקן W3C: alpha נמדד נגד כיוון השעון, בתוספת התאמה לזווית סיבוב המסך
+            if (typeof event.alpha === 'number' && !Number.isNaN(event.alpha)) {
+                let screenAngle = 0;
+                if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+                    screenAngle = window.screen.orientation.angle;
+                } else if (typeof window.orientation === 'number') {
+                    screenAngle = window.orientation;
+                }
+                const heading = (360 - event.alpha + screenAngle) % 360;
+                return (heading + 360) % 360;
+            }
+
+            return null;
+        }
+
+        /** סיבוב חוגת המצפן ושמירה על אותיות הכיוון וציוני המעלות ישרים וקריאים */
+        function applyDialRotation(angleDeg, immediate) {
+            if (compassDialEl) {
+                compassDialEl.style.transition = immediate ? 'none' : 'transform 0.14s ease-out';
+                compassDialEl.setAttribute('transform', `rotate(${angleDeg.toFixed(2)} 120 120)`);
+            }
+
+            const counter = (-angleDeg).toFixed(2);
+            const cardinals = [
+                ['cardinal-n', 120, 35],
+                ['cardinal-s', 120, 205],
+                ['cardinal-e', 204, 120],
+                ['cardinal-w', 36, 120]
+            ];
+            for (const [id, cx, cy] of cardinals) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute('transform', `rotate(${counter} ${cx} ${cy})`);
+                }
+            }
+
+            const degLabels = document.querySelectorAll('.compass-deg-label');
+            degLabels.forEach((el) => {
+                const cx = el.getAttribute('data-cx');
+                const cy = el.getAttribute('data-cy');
+                if (cx && cy) {
+                    el.setAttribute('transform', `rotate(${counter} ${cx} ${cy})`);
+                }
+            });
+        }
+
+        /** הצגה או הסתרה של הודעת סטטוס מתחת לכפתור המצפן */
+        function setLiveCompassStatusMessage(msg) {
+            if (!liveCompassStatus) return;
+            if (msg) {
+                liveCompassStatus.textContent = msg;
+                liveCompassStatus.classList.remove('hidden');
+            } else {
+                liveCompassStatus.textContent = '';
+                liveCompassStatus.classList.add('hidden');
             }
         }
 
