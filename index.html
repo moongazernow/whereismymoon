@@ -85,10 +85,6 @@
             display: inline-flex;
         }
 
-        .moon-aura {
-            filter: drop-shadow(0 0 28px rgba(254, 249, 195, 0.28));
-        }
-
         @keyframes pulseLive {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.45; transform: scale(0.85); }
@@ -185,7 +181,8 @@
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
                     <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M 15.2 3.6 A 9 9 0 1 0 15.2 20.4 A 7.4 8.7 0 0 1 15.2 3.6 Z"/>
+                            <!-- סהר דק ונאמן למופעי הירח האמיתיים (קשת חיצונית 180° וקו אור-צל חצי-אליפטי) -->
+                            <path d="M 7.5 3 A 9 9 0 0 1 7.5 21 A 6.6 9 0 0 0 7.5 3 Z"/>
                         </svg>
                     </div>
                     <h1 class="text-xl sm:text-2xl xl:text-3xl font-extrabold tracking-tight text-white truncate">איפה הירח?</h1>
@@ -249,9 +246,18 @@
                 <div class="flex flex-row items-center justify-center gap-3 sm:gap-5 my-auto">
                     <!-- מימין: איור SVG מדויק ומוגדל של מופע הירח (חצי הכדור הצפוני - ישראל) -->
                     <div class="shrink-0 flex items-center justify-center">
-                        <div class="w-36 h-36 sm:w-44 sm:h-44 md:w-40 md:h-40 lg:w-52 lg:h-52 moon-aura">
-                            <svg id="moon-phase-svg" viewBox="0 0 200 200" class="w-full h-full">
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 md:w-40 md:h-40 lg:w-52 lg:h-52">
+                            <svg id="moon-phase-svg" viewBox="0 0 200 200" class="w-full h-full overflow-visible">
                                 <defs>
+                                    <!-- הילה עדינה המוקרנת אך ורק מהחלק המואר של הירח -->
+                                    <filter id="moonLitGlow" x="-45%" y="-45%" width="190%" height="190%">
+                                        <feGaussianBlur stdDeviation="11" result="blurOuter"/>
+                                        <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blurInner"/>
+                                        <feMerge>
+                                            <feMergeNode in="blurOuter"/>
+                                            <feMergeNode in="blurInner"/>
+                                        </feMerge>
+                                    </filter>
                                     <!-- צד מואר מציאותי בגוון צהוב בהיר -->
                                     <radialGradient id="moonLightGrad" cx="38%" cy="35%" r="68%">
                                         <stop offset="0%" stop-color="#ffffff"/>
@@ -271,8 +277,11 @@
                                     </clipPath>
                                 </defs>
 
-                                <!-- דיסקת הירח המוצלת (Earthshine) -->
-                                <circle cx="100" cy="100" r="90" fill="url(#moonDarkGrad)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1"/>
+                                <!-- הילה אחורית סביב החלק המואר בלבד (מוסתרת מאחורי הצד המוצל) -->
+                                <path id="moon-lit-aura-path" d="" fill="#fef08a" opacity="0.58" filter="url(#moonLitGlow)"/>
+
+                                <!-- דיסקת הירח המוצלת (ללא קו מתאר בהיר) -->
+                                <circle cx="100" cy="100" r="90" fill="url(#moonDarkGrad)"/>
 
                                 <!-- שכבת ימים ירחיים עדינה בצד המוצל -->
                                 <g clip-path="url(#moonCircleClip)" opacity="0.14" fill="#040712">
@@ -298,9 +307,6 @@
                                         <circle cx="92" cy="148" r="8"/>
                                     </g>
                                 </g>
-
-                                <!-- מסגרת היקפית עדינה -->
-                                <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(245, 215, 142, 0.24)" stroke-width="1.2"/>
                             </svg>
                         </div>
                     </div>
@@ -1681,15 +1687,20 @@
                 if (simClock) simClock.textContent = formatTimeIsrael(targetDate, false);
             }
 
-            // חישוב מופע הירח ומיקומו
+            // חישוב נתוני מופע הירח ומיקומו הנוכחי בשמיים
             const phaseData = getMoonPhaseData(targetDate);
             const moonPos = getMoonPosition(targetDate, city.lat, city.lon);
             const isVisible = moonPos.altitude >= HORIZON_ALT_DEG;
 
-            // עדכון כרטיס מופע הירח
+            // עדכון כרטיס מופע הירח (האזור המואר וההילה סביב החלק המואר בלבד)
+            const litPathD = buildMoonLitSvgPath(100, 100, 90, phaseData.phase);
             const moonLitPath = document.getElementById('moon-lit-path');
+            const moonLitAuraPath = document.getElementById('moon-lit-aura-path');
             if (moonLitPath) {
-                moonLitPath.setAttribute('d', buildMoonLitSvgPath(100, 100, 90, phaseData.phase));
+                moonLitPath.setAttribute('d', litPathD);
+            }
+            if (moonLitAuraPath) {
+                moonLitAuraPath.setAttribute('d', litPathD);
             }
 
             const phaseNameEl = document.getElementById('phase-name');
