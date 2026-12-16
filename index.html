@@ -150,6 +150,14 @@
             .arc-desktop-label {
                 display: none;
             }
+
+            .arc-horizon-dir-label {
+                font-size: 22px;
+            }
+
+            .arc-below-horizon-inner {
+                transform: scale(1.42);
+            }
         }
 
         /* טקסט כיוונים בולט בשושנת הרוחות הקלאסית */
@@ -169,32 +177,32 @@
     <!-- מעטפת ראשית -->
     <main class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-8 space-y-4 sm:space-y-6">
 
-        <!-- כותרת עליונה: לוגו וכותרת + בחירת מיקום, תאריך לועזי ועברי ושעון ישראל חי -->
+        <!-- כותרת עליונה: אייקון וכותרת מימין, בחירת מיקום ותאריך/שעה, ולוגו משמאל -->
         <header class="glass-card rounded-3xl p-3.5 sm:p-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
-                <!-- לוגו מכון דוידסון וכותרת האתר -->
-                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <!-- מקום ייעודי ללוגו הרחב (טוען אוטומטית white_davidson-logo.png מהמאגר, עם גיבוי סהר אם הקובץ לא נמצא) -->
-                    <div id="site-logo-slot" class="shrink-0 flex items-center">
-                        <img
-                            id="site-logo-img"
-                            src="white_davidson-logo.png"
-                            alt="מכון דוידסון - הזרוע החינוכית של מכון ויצמן למדע"
-                            class="h-10 sm:h-12 w-auto max-w-[140px] sm:max-w-[190px] object-contain mix-blend-screen select-none"
-                            onerror="this.classList.add('hidden'); document.getElementById('site-logo-fallback').classList.remove('hidden');"
-                        >
-                        <div id="site-logo-fallback" class="hidden w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M 15.2 3.6 A 9 9 0 1 0 15.2 20.4 A 7.4 8.7 0 0 1 15.2 3.6 Z"/>
-                            </svg>
-                        </div>
+            <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 sm:gap-4">
+                <!-- צד ימין: אייקון הסהר הקטן וכותרת האתר מוצמדים לימין -->
+                <div class="order-1 flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M 15.2 3.6 A 9 9 0 1 0 15.2 20.4 A 7.4 8.7 0 0 1 15.2 3.6 Z"/>
+                        </svg>
                     </div>
-                    <div class="h-8 sm:h-10 w-px bg-slate-700/70 shrink-0" aria-hidden="true"></div>
-                    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white truncate">איפה הירח?</h1>
+                    <h1 class="text-xl sm:text-2xl xl:text-3xl font-extrabold tracking-tight text-white truncate">איפה הירח?</h1>
+                </div>
+
+                <!-- צד שמאל: לוגו מכון דוידסון (צמוד לשמאל בטלפון ובמחשב) -->
+                <div id="site-logo-slot" class="order-2 lg:order-3 shrink-0 flex items-center justify-end">
+                    <img
+                        id="site-logo-img"
+                        src="./white_davidson-logo.png"
+                        alt="מכון דוידסון - הזרוע החינוכית של מכון ויצמן למדע"
+                        class="block h-9 sm:h-11 xl:h-12 w-auto max-w-[130px] sm:max-w-[165px] object-contain mix-blend-screen select-none"
+                        onerror="this.classList.add('hidden');"
+                    >
                 </div>
 
                 <!-- בחירת מיקום, תאריך לועזי/עברי ושעון ישראל בזמן אמת -->
-                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3.5 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-700/50">
+                <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-center gap-2.5 sm:gap-3.5 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-700/50">
                     <!-- בחירת מיקום בארץ -->
                     <div class="flex flex-col gap-0.5 shrink-0">
                         <label for="city-select" class="text-[11px] sm:text-xs font-medium text-slate-400">בחרו מיקום</label>
@@ -210,8 +218,8 @@
 
                     <div class="flex items-center gap-2.5 sm:gap-3">
                         <div class="text-right min-w-0">
-                            <div id="gregorian-date" class="text-xs sm:text-base font-semibold text-slate-100 leading-snug">--</div>
-                            <div id="hebrew-date" class="text-[11px] sm:text-sm text-amber-200/90 font-medium leading-snug">--</div>
+                            <div id="gregorian-date" class="text-xs sm:text-sm xl:text-base font-semibold text-slate-100 leading-snug">--</div>
+                            <div id="hebrew-date" class="text-[11px] sm:text-xs xl:text-sm text-amber-200/90 font-medium leading-snug">--</div>
                         </div>
 
                         <div class="flex flex-col items-center justify-center bg-slate-950/60 border border-slate-700/50 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 shrink-0">
@@ -219,7 +227,7 @@
                                 <span id="live-indicator-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 live-dot"></span>
                                 <span id="live-indicator-text" class="text-[10px] sm:text-[11px] font-medium text-emerald-300 leading-none">זמן אמת</span>
                             </div>
-                            <div id="israel-clock" class="text-base sm:text-xl font-bold tabular-nums tracking-wider text-sky-100 leading-tight" dir="ltr">--:--:--</div>
+                            <div id="israel-clock" class="text-base sm:text-lg xl:text-xl font-bold tabular-nums tracking-wider text-sky-100 leading-tight" dir="ltr">--:--:--</div>
                         </div>
                     </div>
                 </div>
@@ -228,17 +236,17 @@
 
         <!-- במצב מחשב: מופע הירח כעת ומדוע זה מופע הירח כעת מוצגים זה לצד זה -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
-            <!-- כרטיס מופע הירח כעת (בנייד ובמחשב: איור הירח מימין ושאר המידע מוערם משמאלו) -->
+            <!-- כרטיס מופע הירח כעת (בנייד ובמחשב: איור הירח מוגדל מימין ופרטי המופע מצומצמים משמאלו) -->
             <section class="glass-card glass-card-hover sim-tintable rounded-3xl p-3.5 sm:p-5 lg:p-6 relative overflow-hidden flex flex-col justify-between">
                 <div class="w-full flex items-start justify-between gap-2 mb-3 sm:mb-4">
                     <h2 id="phase-section-title" class="text-base sm:text-xl font-bold text-slate-100">מופע הירח כעת</h2>
                     <span class="sim-active-pill px-2.5 py-1 rounded-full text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0">מצב סימולציה פעיל</span>
                 </div>
 
-                <div class="flex flex-row items-center gap-3 sm:gap-5 my-auto">
-                    <!-- מימין: איור SVG מדויק של מופע הירח (חצי הכדור הצפוני - ישראל) -->
+                <div class="flex flex-row items-center justify-center gap-3 sm:gap-5 my-auto">
+                    <!-- מימין: איור SVG מדויק ומוגדל של מופע הירח (חצי הכדור הצפוני - ישראל) -->
                     <div class="shrink-0 flex items-center justify-center">
-                        <div class="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 moon-aura">
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 md:w-40 md:h-40 lg:w-52 lg:h-52 moon-aura">
                             <svg id="moon-phase-svg" viewBox="0 0 200 200" class="w-full h-full">
                                 <defs>
                                     <!-- צד מואר מציאותי בגוון צהוב בהיר -->
@@ -294,10 +302,10 @@
                         </div>
                     </div>
 
-                    <!-- משמאל: פרטי המופע ומגמה מוערמים אחד מעל השני -->
-                    <div class="flex-1 min-w-0 text-right space-y-2 sm:space-y-2.5">
+                    <!-- משמאל: פרטי המופע ומגמה מוערמים בקומפקטיות אחד מעל השני -->
+                    <div class="flex-1 min-w-0 max-w-[172px] sm:max-w-[188px] text-right space-y-2">
                         <div class="space-y-1">
-                            <h3 id="phase-name" class="text-lg sm:text-2xl font-bold text-amber-100 hidden leading-tight"></h3>
+                            <h3 id="phase-name" class="text-lg sm:text-xl font-bold text-amber-100 hidden leading-tight"></h3>
                             <div class="flex items-center justify-start">
                                 <span id="phase-trend-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border bg-slate-800/80 border-slate-600/50 text-slate-200 leading-snug">
                                     --
@@ -305,14 +313,14 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-col gap-2">
-                            <div class="bg-slate-950/50 border border-slate-700/40 rounded-2xl px-3 py-2 sm:p-3 text-center">
-                                <div class="text-[11px] sm:text-xs text-slate-400">אחוז השטח המואר</div>
-                                <div id="illumination-pct" class="text-lg sm:text-2xl font-bold text-sky-200 mt-0.5 tabular-nums leading-tight">--%</div>
+                        <div class="flex flex-col gap-1.5 sm:gap-2">
+                            <div class="bg-slate-950/50 border border-slate-700/40 rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-center">
+                                <div class="text-[11px] sm:text-xs text-slate-400 leading-tight">אחוז השטח המואר</div>
+                                <div id="illumination-pct" class="text-lg sm:text-xl font-bold text-sky-200 mt-0.5 tabular-nums leading-tight">--%</div>
                             </div>
-                            <div class="bg-slate-950/50 border border-slate-700/40 rounded-2xl px-3 py-2 sm:p-3 text-center">
-                                <div class="text-[11px] sm:text-xs text-slate-400">מספר הימים מאז מולד הירח</div>
-                                <div id="moon-age" class="text-lg sm:text-2xl font-bold text-amber-200 mt-0.5 tabular-nums leading-tight">-- ימים</div>
+                            <div class="bg-slate-950/50 border border-slate-700/40 rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-center">
+                                <div class="text-[11px] sm:text-xs text-slate-400 leading-tight">מספר הימים מאז מולד הירח</div>
+                                <div id="moon-age" class="text-lg sm:text-xl font-bold text-amber-200 mt-0.5 tabular-nums leading-tight">-- ימים</div>
                             </div>
                         </div>
                     </div>
@@ -366,51 +374,54 @@
                             <circle cx="0" cy="0" r="280" fill="url(#sunSurfaceGrad)" stroke="#fefce8" stroke-width="2.5"/>
                         </g>
 
-                        <!-- מסלול ההקפה של הירח סביב כדור הארץ -->
-                        <circle cx="240" cy="150" r="104" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.8" stroke-dasharray="6 5"/>
+                        <!-- מערכת כדור הארץ והירח (מוזזת שמאלה רחוק מהשמש במצב מחשב בלבד) -->
+                        <g id="orbit-earth-moon-system" transform="translate(0, 0)">
+                            <!-- מסלול ההקפה של הירח סביב כדור הארץ -->
+                            <circle cx="240" cy="150" r="104" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.8" stroke-dasharray="6 5"/>
 
-                        <!-- קשת התקדמות צהובה נגד כיוון השעון ממולד הירח ועד למיקום הנוכחי -->
-                        <path id="orbit-progress-arc" d="" fill="none" stroke="rgba(250, 204, 21, 0.65)" stroke-width="3" stroke-linecap="round"/>
+                            <!-- קשת התקדמות צהובה נגד כיוון השעון ממולד הירח ועד למיקום הנוכחי -->
+                            <path id="orbit-progress-arc" d="" fill="none" stroke="rgba(250, 204, 21, 0.65)" stroke-width="3" stroke-linecap="round"/>
 
-                        <!-- 4 חיצי כיוון ברורים נגד כיוון השעון לאורך המסלול -->
-                        <g fill="#cbd5e1" opacity="0.65">
-                            <!-- רבע עליון-ימני (45°) -->
-                            <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 76.5) rotate(-135)"/>
-                            <!-- רבע עליון-שמאלי (135°) -->
-                            <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 76.5) rotate(135)"/>
-                            <!-- רבע תחתון-שמאלי (225°) -->
-                            <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 223.5) rotate(45)"/>
-                            <!-- רבע תחתון-ימני (315°) -->
-                            <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 223.5) rotate(-45)"/>
-                        </g>
-
-                        <!-- קו ראייה מכדור הארץ אל הירח -->
-                        <line id="orbit-sight-line" x1="240" y1="150" x2="344" y2="150" stroke="rgba(125, 211, 252, 0.4)" stroke-width="1.4" stroke-dasharray="4 4"/>
-
-                        <!-- כדור הארץ במרכז (240, 150) בצבעי כחול וירוק כלליים -->
-                        <g>
-                            <circle cx="240" cy="150" r="32" fill="url(#earthOceanGrad)"/>
-                            <!-- צורות יבשות כלליות בירוק -->
-                            <g clip-path="url(#earthCircleClip)" fill="#22c55e" opacity="0.88">
-                                <ellipse cx="228" cy="138" rx="12" ry="8" transform="rotate(-20 228 138)"/>
-                                <ellipse cx="255" cy="142" rx="11" ry="13" transform="rotate(15 255 142)"/>
-                                <ellipse cx="236" cy="166" rx="14" ry="8" transform="rotate(10 236 166)"/>
-                                <circle cx="256" cy="164" r="6"/>
+                            <!-- 4 חיצי כיוון ברורים נגד כיוון השעון לאורך המסלול -->
+                            <g fill="#cbd5e1" opacity="0.65">
+                                <!-- רבע עליון-ימני (45°) -->
+                                <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 76.5) rotate(-135)"/>
+                                <!-- רבע עליון-שמאלי (135°) -->
+                                <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 76.5) rotate(135)"/>
+                                <!-- רבע תחתון-שמאלי (225°) -->
+                                <polygon points="0,-5 10,0 0,5" transform="translate(166.5, 223.5) rotate(45)"/>
+                                <!-- רבע תחתון-ימני (315°) -->
+                                <polygon points="0,-5 10,0 0,5" transform="translate(313.5, 223.5) rotate(-45)"/>
                             </g>
-                            <!-- חצי כדור הארץ המוצל (צד שמאל, רחוק מהשמש) -->
-                            <g clip-path="url(#earthCircleClip)">
-                                <rect x="208" y="118" width="32" height="64" fill="#020617" opacity="0.62"/>
-                            </g>
-                            <circle cx="240" cy="150" r="32" fill="none" stroke="rgba(125, 211, 252, 0.55)" stroke-width="1.5"/>
-                        </g>
 
-                        <!-- הירח הנע על המסלול (ללא הילה, צידו הימני מואר בצהוב בהיר לכיוון השמש) -->
-                        <g id="orbit-moon-group" transform="translate(344, 150)">
-                            <circle cx="0" cy="0" r="14" fill="#1e293b"/>
-                            <g clip-path="url(#orbitMoonClip)">
-                                <rect x="0" y="-14" width="14" height="28" fill="#fef9c3"/>
+                            <!-- קו ראייה מכדור הארץ אל הירח -->
+                            <line id="orbit-sight-line" x1="240" y1="150" x2="344" y2="150" stroke="rgba(125, 211, 252, 0.4)" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+                            <!-- כדור הארץ במרכז (240, 150) בצבעי כחול וירוק כלליים -->
+                            <g>
+                                <circle cx="240" cy="150" r="32" fill="url(#earthOceanGrad)"/>
+                                <!-- צורות יבשות כלליות בירוק -->
+                                <g clip-path="url(#earthCircleClip)" fill="#22c55e" opacity="0.88">
+                                    <ellipse cx="228" cy="138" rx="12" ry="8" transform="rotate(-20 228 138)"/>
+                                    <ellipse cx="255" cy="142" rx="11" ry="13" transform="rotate(15 255 142)"/>
+                                    <ellipse cx="236" cy="166" rx="14" ry="8" transform="rotate(10 236 166)"/>
+                                    <circle cx="256" cy="164" r="6"/>
+                                </g>
+                                <!-- חצי כדור הארץ המוצל (צד שמאל, רחוק מהשמש) -->
+                                <g clip-path="url(#earthCircleClip)">
+                                    <rect x="208" y="118" width="32" height="64" fill="#020617" opacity="0.62"/>
+                                </g>
+                                <circle cx="240" cy="150" r="32" fill="none" stroke="rgba(125, 211, 252, 0.55)" stroke-width="1.5"/>
                             </g>
-                            <circle cx="0" cy="0" r="14" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
+
+                            <!-- הירח הנע על המסלול (ללא הילה, צידו הימני מואר בצהוב בהיר לכיוון השמש) -->
+                            <g id="orbit-moon-group" transform="translate(344, 150)">
+                                <circle cx="0" cy="0" r="14" fill="#1e293b"/>
+                                <g clip-path="url(#orbitMoonClip)">
+                                    <rect x="0" y="-14" width="14" height="28" fill="#fef9c3"/>
+                                </g>
+                                <circle cx="0" cy="0" r="14" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
+                            </g>
                         </g>
                     </svg>
                 </div>
@@ -686,8 +697,8 @@
 
                     <!-- קו האופק עם ציוני מזרח ומערב בקצוות הציר -->
                     <line x1="64" y1="230" x2="736" y2="230" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.5" stroke-dasharray="6 4"/>
-                    <text x="765" y="230" text-anchor="middle" dominant-baseline="central" fill="#fde68a" font-size="15" font-weight="700">מזרח</text>
-                    <text x="35" y="230" text-anchor="middle" dominant-baseline="central" fill="#fdba74" font-size="15" font-weight="700">מערב</text>
+                    <text x="765" y="230" text-anchor="middle" dominant-baseline="central" fill="#fde68a" font-size="15" font-weight="700" class="arc-horizon-dir-label">מזרח</text>
+                    <text x="35" y="230" text-anchor="middle" dominant-baseline="central" fill="#fdba74" font-size="15" font-weight="700" class="arc-horizon-dir-label">מערב</text>
 
                     <!-- קשת המסלול ממזרח (ימין: 690,230) למערב (שמאל: 110,230) -->
                     <path id="moon-arc-track" d="M 690 230 Q 400 -20 110 230" fill="none" stroke="rgba(245, 215, 142, 0.55)" stroke-width="2.5" stroke-dasharray="7 5"/>
@@ -738,9 +749,11 @@
                     </g>
 
                     <!-- חיווי כשהירח מתחת לאופק -->
-                    <g id="arc-below-horizon" style="display: none;" transform="translate(400, 272)">
-                        <rect x="-140" y="-15" width="280" height="26" rx="13" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(148, 163, 184, 0.35)"/>
-                        <text id="arc-below-horizon-text" x="0" y="3" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="500">הירח נמצא כעת מתחת לקו האופק</text>
+                    <g id="arc-below-horizon" style="display: none;" transform="translate(400, 268)">
+                        <g class="arc-below-horizon-inner">
+                            <rect x="-140" y="-15" width="280" height="26" rx="13" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(148, 163, 184, 0.35)"/>
+                            <text id="arc-below-horizon-text" x="0" y="3" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="500">הירח נמצא כעת מתחת לקו האופק</text>
+                        </g>
                     </g>
                 </svg>
             </div>
@@ -2224,8 +2237,26 @@
         // ==========================================
         // 8. אתחול ראשוני ולולאת עדכון חיה
         // ==========================================
+
+        /** התאמת מיקום כדור הארץ והירח באיור מבט העל במצב מחשב בלבד (הרחקה קלה מהשמש שמאלה) */
+        function updateResponsiveOrbitLayout() {
+            const orbitSvg = document.getElementById('orbit-diagram-svg');
+            const orbitSystem = document.getElementById('orbit-earth-moon-system');
+            if (!orbitSvg || !orbitSystem) return;
+
+            if (window.innerWidth >= 768) {
+                orbitSvg.setAttribute('viewBox', '90 22 334 256');
+                orbitSystem.setAttribute('transform', 'translate(-24, 0)');
+            } else {
+                orbitSvg.setAttribute('viewBox', '114 22 310 256');
+                orbitSystem.setAttribute('transform', 'translate(0, 0)');
+            }
+        }
+
         initStars();
         initCompassTicks();
+        updateResponsiveOrbitLayout();
+        window.addEventListener('resize', updateResponsiveOrbitLayout);
         updateUI();
         // הפעלה אוטומטית ושקטה של המצפן בטלפונים שאינם דורשים אישור (כגון אנדרואיד)
         if (isMobileDevice) {
