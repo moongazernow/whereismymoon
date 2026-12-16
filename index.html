@@ -177,11 +177,12 @@
     <!-- מעטפת ראשית -->
     <main class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-8 space-y-4 sm:space-y-6">
 
-        <!-- כותרת עליונה: אייקון וכותרת מימין, בחירת מיקום ותאריך/שעה, ולוגו משמאל -->
-        <header class="glass-card rounded-3xl p-3.5 sm:p-6">
-            <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 sm:gap-4">
+        <!-- כותרת עליונה: שורה עליונה עם אייקון וכותרת מימין ולוגו משמאל; מתחת עם קו מפריד: בחירת מיקום, תאריך ושעה -->
+        <header class="glass-card rounded-3xl p-3.5 sm:p-6 space-y-3 sm:space-y-4">
+            <!-- שורה עליונה (זהה בטלפון ובמחשב): אייקון וכותרת מימין, לוגו מוגדל משמאל -->
+            <div class="flex items-center justify-between gap-3 sm:gap-4">
                 <!-- צד ימין: אייקון הסהר הקטן וכותרת האתר מוצמדים לימין -->
-                <div class="order-1 flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
                     <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-yellow-200/15 border border-yellow-200/30 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M 15.2 3.6 A 9 9 0 1 0 15.2 20.4 A 7.4 8.7 0 0 1 15.2 3.6 Z"/>
@@ -190,45 +191,47 @@
                     <h1 class="text-xl sm:text-2xl xl:text-3xl font-extrabold tracking-tight text-white truncate">איפה הירח?</h1>
                 </div>
 
-                <!-- צד שמאל: לוגו מכון דוידסון (צמוד לשמאל בטלפון ובמחשב) -->
-                <div id="site-logo-slot" class="order-2 lg:order-3 shrink-0 flex items-center justify-end">
+                <!-- צד שמאל: לוגו מכון דוידסון (מוגדל מעט וצמוד לשמאל בטלפון ובמחשב) -->
+                <div id="site-logo-slot" class="shrink-0 flex items-center justify-end">
                     <img
                         id="site-logo-img"
                         src="./white_davidson-logo.png"
                         alt="מכון דוידסון - הזרוע החינוכית של מכון ויצמן למדע"
-                        class="block h-9 sm:h-11 xl:h-12 w-auto max-w-[130px] sm:max-w-[165px] object-contain mix-blend-screen select-none"
+                        class="block h-11 sm:h-14 xl:h-16 w-auto max-w-[165px] sm:max-w-[225px] xl:max-w-[250px] object-contain mix-blend-screen select-none"
                         onerror="this.classList.add('hidden');"
                     >
                 </div>
+            </div>
 
-                <!-- בחירת מיקום, תאריך לועזי/עברי ושעון ישראל בזמן אמת -->
-                <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-center gap-2.5 sm:gap-3.5 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-slate-700/50">
-                    <!-- בחירת מיקום בארץ -->
-                    <div class="flex flex-col gap-0.5 shrink-0">
-                        <label for="city-select" class="text-[11px] sm:text-xs font-medium text-slate-400">בחרו מיקום</label>
-                        <select id="city-select" class="w-auto bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/70 text-slate-100 text-xs sm:text-sm rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 focus:outline-none focus:ring-2 focus:ring-sky-400/50 transition cursor-pointer">
-                            <option value="tel_aviv" selected>תל אביב - יפו</option>
-                            <option value="jerusalem">ירושלים</option>
-                            <option value="haifa">חיפה</option>
-                            <option value="rehovot">רחובות</option>
-                            <option value="beer_sheva">באר שבע</option>
-                            <option value="eilat">אילת</option>
-                        </select>
+            <!-- שורה תחתונה מתחת לקו מפריד: בחירת מיקום, תאריך ב-3 שכבות ושעון ישראל בזמן אמת -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pt-2.5 sm:pt-3.5 border-t border-slate-700/50">
+                <!-- בחירת מיקום בארץ -->
+                <div class="flex flex-col gap-0.5 shrink-0">
+                    <label for="city-select" class="text-[11px] sm:text-xs font-medium text-slate-400">בחרו מיקום</label>
+                    <select id="city-select" class="w-auto bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/70 text-slate-100 text-xs sm:text-sm rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 focus:outline-none focus:ring-2 focus:ring-sky-400/50 transition cursor-pointer">
+                        <option value="tel_aviv" selected>תל אביב - יפו</option>
+                        <option value="jerusalem">ירושלים</option>
+                        <option value="haifa">חיפה</option>
+                        <option value="rehovot">רחובות</option>
+                        <option value="beer_sheva">באר שבע</option>
+                        <option value="eilat">אילת</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- תאריך פרוס ל-3 שכבות: יום בשבוע, תאריך לועזי ותאריך עברי -->
+                    <div class="text-right min-w-0 space-y-0.5">
+                        <div id="weekday-name" class="text-xs sm:text-sm font-bold text-sky-200 leading-tight">--</div>
+                        <div id="gregorian-date" class="text-xs sm:text-sm xl:text-base font-semibold text-slate-100 leading-tight">--</div>
+                        <div id="hebrew-date" class="text-[11px] sm:text-xs xl:text-sm text-amber-200/90 font-medium leading-tight">--</div>
                     </div>
 
-                    <div class="flex items-center gap-2.5 sm:gap-3">
-                        <div class="text-right min-w-0">
-                            <div id="gregorian-date" class="text-xs sm:text-sm xl:text-base font-semibold text-slate-100 leading-snug">--</div>
-                            <div id="hebrew-date" class="text-[11px] sm:text-xs xl:text-sm text-amber-200/90 font-medium leading-snug">--</div>
+                    <div class="flex flex-col items-center justify-center bg-slate-950/60 border border-slate-700/50 rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 shrink-0">
+                        <div class="flex items-center gap-1.5 mb-0.5">
+                            <span id="live-indicator-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 live-dot"></span>
+                            <span id="live-indicator-text" class="text-[10px] sm:text-[11px] font-medium text-emerald-300 leading-none">זמן אמת</span>
                         </div>
-
-                        <div class="flex flex-col items-center justify-center bg-slate-950/60 border border-slate-700/50 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 shrink-0">
-                            <div class="flex items-center gap-1.5 mb-0.5">
-                                <span id="live-indicator-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 live-dot"></span>
-                                <span id="live-indicator-text" class="text-[10px] sm:text-[11px] font-medium text-emerald-300 leading-none">זמן אמת</span>
-                            </div>
-                            <div id="israel-clock" class="text-base sm:text-lg xl:text-xl font-bold tabular-nums tracking-wider text-sky-100 leading-tight" dir="ltr">--:--:--</div>
-                        </div>
+                        <div id="israel-clock" class="text-base sm:text-lg xl:text-xl font-bold tabular-nums tracking-wider text-sky-100 leading-tight" dir="ltr">--:--:--</div>
                     </div>
                 </div>
             </div>
@@ -1229,6 +1232,22 @@
             }).format(date);
         }
 
+        function formatWeekdayIsrael(date) {
+            return new Intl.DateTimeFormat('he-IL', {
+                timeZone: TIMEZONE,
+                weekday: 'long'
+            }).format(date);
+        }
+
+        function formatGregorianDateOnlyIsrael(date) {
+            return new Intl.DateTimeFormat('he-IL', {
+                timeZone: TIMEZONE,
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }).format(date);
+        }
+
         /** המרת מספר שלם לאותיות עבריות (גימטריה) עם גרש או גרשיים כמקובל */
         function numberToHebrewLetters(num) {
             let n = Math.floor(num);
@@ -1640,11 +1659,13 @@
             const realNow = new Date();
             const city = CITIES[currentCityKey] || CITIES.tel_aviv;
 
-            // כותרת עליונה: תמיד מציגה את הזמן האמיתי בישראל
+            // כותרת עליונה: תמיד מציגה את הזמן האמיתי בישראל (תאריך פרוס ל-3 שכבות)
+            const weekdayEl = document.getElementById('weekday-name');
             const gregEl = document.getElementById('gregorian-date');
             const hebEl = document.getElementById('hebrew-date');
             const clockEl = document.getElementById('israel-clock');
-            if (gregEl) gregEl.textContent = formatGregorianIsrael(realNow);
+            if (weekdayEl) weekdayEl.textContent = formatWeekdayIsrael(realNow);
+            if (gregEl) gregEl.textContent = formatGregorianDateOnlyIsrael(realNow);
             if (hebEl) hebEl.textContent = formatHebrewDateIsrael(realNow);
             if (clockEl) clockEl.textContent = formatTimeIsrael(realNow, true);
 
