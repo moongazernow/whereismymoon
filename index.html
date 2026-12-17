@@ -938,20 +938,18 @@
         <!-- אזור סימולציה בתחתית העמוד מתחת לירח המלא ולירח החדש הבאים (הופך למרחף בעת הפעלת סימולציה) -->
         <section id="sim-section" class="glass-card sim-tintable rounded-3xl p-4 sm:p-5">
             <div id="sim-header-row" class="flex flex-wrap items-center justify-center gap-2.5">
-                <!-- ימין (במצב פעיל): תאריך ושעה מוצגים. בנייד: 3 שכבות תחת "המועד המוצג"; במחשב: כמו קודם -->
+                <!-- ימין (במצב פעיל): המועד המוצג ב-3 שכבות (יום בשבוע, תאריך לועזי, תאריך עברי) ומשמאל השעה — זהה בטלפון ובמחשב -->
                 <div id="sim-datetime-box" class="hidden flex-col gap-0.5 bg-slate-950/60 border border-slate-700/50 rounded-xl px-2 py-1 md:px-3.5 md:py-2 min-w-0 shrink-0">
-                    <div class="text-[10px] font-semibold text-purple-200/90 leading-none mb-0.5 md:hidden">המועד המוצג</div>
                     <div class="flex items-center gap-1.5 md:gap-3">
-                        <div class="text-right min-w-0 space-y-0.5 md:space-y-0">
-                            <!-- במצב טלפון בלבד: יום בשבוע, מתחתיו תאריך לועזי ומתחתיו תאריך עברי -->
-                            <div id="sim-active-weekday" class="text-[10.5px] font-bold text-sky-200 leading-tight md:hidden whitespace-nowrap">--</div>
-                            <div id="sim-active-greg-short" class="text-[10px] font-medium text-slate-100 leading-tight md:hidden whitespace-nowrap">--</div>
-                            <!-- במצב מחשב בלבד: יום בשבוע ותאריך לועזי יחד כמו קודם -->
-                            <div id="sim-active-greg" class="hidden md:block text-sm font-medium text-slate-100 leading-tight whitespace-nowrap">--</div>
-                            <!-- תאריך עברי (בנייד ובמחשב) -->
-                            <div id="sim-active-heb" class="text-[10px] md:text-xs text-amber-200/85 leading-tight whitespace-nowrap">--</div>
+                        <div class="text-right min-w-0 space-y-0.5">
+                            <div class="text-[9.5px] sm:text-[10.5px] md:text-sm leading-tight whitespace-nowrap">
+                                <span class="font-semibold text-purple-200/90">המועד המוצג:</span>
+                                <span id="sim-active-weekday" class="font-bold text-sky-200">--</span>
+                            </div>
+                            <div id="sim-active-greg-short" class="text-[9.5px] sm:text-[10.5px] md:text-sm font-medium text-slate-100 leading-tight whitespace-nowrap">--</div>
+                            <div id="sim-active-heb" class="text-[9.5px] sm:text-[10px] md:text-xs text-amber-200/85 leading-tight whitespace-nowrap">--</div>
                         </div>
-                        <div id="sim-active-clock" class="text-[12.5px] md:text-lg font-bold tabular-nums tracking-wider text-sky-200 pr-1.5 md:pr-2 border-r border-slate-700/60 shrink-0" dir="ltr">--:--</div>
+                        <div id="sim-active-clock" class="text-[12px] sm:text-[13px] md:text-lg font-bold tabular-nums tracking-wider text-sky-200 pr-1.5 md:pr-2.5 border-r border-slate-700/60 shrink-0" dir="ltr">--:--</div>
                     </div>
                 </div>
 
@@ -964,7 +962,7 @@
                 <div id="sim-active-controls" class="flex flex-col md:flex-row items-center gap-1 md:gap-2.5 shrink-0">
                     <span id="sim-status-badge" class="hidden px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-full text-[9.5px] md:text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0 whitespace-nowrap leading-tight">מצב סימולציה פעיל</span>
                     <button id="toggle-sim-btn" type="button" class="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700/90 border border-sky-400/40 text-sky-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
-                        <span id="toggle-sim-btn-text">סימולציה: אני רוצה לראות את הירח במועד אחר</span>
+                        <span id="toggle-sim-btn-text">סימולציה: אני רוצה לבחור מועד אחר</span>
                     </button>
                 </div>
             </div>
@@ -1808,12 +1806,10 @@
             if (isSimMode) {
                 const simWeekday = document.getElementById('sim-active-weekday');
                 const simGregShort = document.getElementById('sim-active-greg-short');
-                const simGreg = document.getElementById('sim-active-greg');
                 const simHeb = document.getElementById('sim-active-heb');
                 const simClock = document.getElementById('sim-active-clock');
                 if (simWeekday) simWeekday.textContent = formatWeekdayIsrael(targetDate);
                 if (simGregShort) simGregShort.textContent = formatGregorianDateOnlyIsrael(targetDate);
-                if (simGreg) simGreg.textContent = formatGregorianIsrael(targetDate);
                 if (simHeb) simHeb.textContent = formatHebrewDateIsrael(targetDate);
                 if (simClock) simClock.textContent = formatTimeIsrael(targetDate, false);
             }
@@ -2117,7 +2113,7 @@
                 if (simStatusBadge) simStatusBadge.classList.remove('hidden');
                 if (simPanel) simPanel.classList.remove('hidden');
             } else {
-                if (toggleSimBtnText) toggleSimBtnText.textContent = 'סימולציה: אני רוצה לראות את הירח במועד אחר';
+                if (toggleSimBtnText) toggleSimBtnText.textContent = 'סימולציה: אני רוצה לבחור מועד אחר';
                 if (simDatetimeBox) {
                     simDatetimeBox.classList.add('hidden');
                     simDatetimeBox.classList.remove('flex');
