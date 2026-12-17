@@ -2001,7 +2001,12 @@
                     arcMoonLitPath.setAttribute('d', buildMoonLitSvgPath(0, 0, 11, phaseData.phase));
                 }
                 if (arcMoonLabel) {
-                    arcMoonLabel.textContent = isSimMode ? formatTimeIsrael(targetDate, false) : 'כעת';
+                    // הצגת התווית ("כעת" או שעת הסימולציה) רק כשהירח גבוה מספיק מהזריחה ורחוק מהשקיעה כדי למנוע התנגשות עם הטקסטים
+                    const showArcMoonLabel = t >= 0.1 && t <= 0.9;
+                    arcMoonLabel.style.display = showArcMoonLabel ? '' : 'none';
+                    if (showArcMoonLabel) {
+                        arcMoonLabel.textContent = isSimMode ? formatTimeIsrael(targetDate, false) : 'כעת';
+                    }
                 }
                 if (arcBelowHorizon) {
                     arcBelowHorizon.style.display = 'none';
