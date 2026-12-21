@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>איפה הירח? | מידע אסטרונומי בזמן אמת</title>
+    <title>איפה הירח?</title>
     <!-- טעינת Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- פונטים נקיים בעברית -->
@@ -484,7 +484,7 @@
                 <!-- ימין: שושנת רוחות קלאסית עם מחוג צפון, מחוג ירח ומצב מצפן חי לטלפון -->
                 <div class="md:col-span-4 flex flex-col items-center justify-center gap-3">
                     <div id="compass-visual-wrap" class="w-56 h-56 sm:w-60 sm:h-60 max-w-[244px] max-h-[244px] transition-opacity duration-300">
-                        <svg id="compass-svg" viewBox="-32 -32 304 304" class="w-full h-full">
+                        <svg id="compass-svg" viewBox="-36 -36 312 312" class="w-full h-full">
                             <defs>
                                 <!-- רקע עגול קלאסי למצפן -->
                                 <radialGradient id="compassFaceGrad" cx="50%" cy="45%" r="55%">
@@ -577,9 +577,9 @@
                                     <line x1="120" y1="138" x2="120" y2="35" stroke="#fef08a" stroke-width="1.3" stroke-linecap="round"/>
                                     <polygon points="120,17 112,39 120,34 128,39" fill="#fde047" stroke="#b45309" stroke-width="1" stroke-linejoin="round"/>
                                     <polygon points="120,148 116.5,141 120,136 123.5,141" fill="#fbbf24" stroke="#92400e" stroke-width="0.8"/>
-                                    <!-- הכיתוב "ירח" נע בצמוד לקצה המחוג הצהוב ונשאר ישר כמו האות צ' -->
-                                    <g id="moon-pointer-label" transform="rotate(0 120 -3)">
-                                        <text x="120" y="-3" text-anchor="middle" dominant-baseline="central" fill="#fde047" font-size="14" font-weight="800" class="compass-cardinal-text">ירח</text>
+                                    <!-- הכיתוב "ירח" נע בצמוד לקצה המחוג הצהוב ונשאר ישר כמו האות צ' ובגודל כיווני רוחות השמיים -->
+                                    <g id="moon-pointer-label" transform="rotate(0 120 -4)">
+                                        <text x="120" y="-4" text-anchor="middle" dominant-baseline="central" fill="#fde047" font-size="18" font-weight="800" class="compass-cardinal-text">ירח</text>
                                     </g>
                                 </g>
 
@@ -784,7 +784,7 @@
                     <div class="flex-1 min-w-0 max-w-[172px] sm:max-w-[188px] text-right space-y-2">
                         <div class="space-y-1">
                             <h3 id="phase-name" class="text-lg sm:text-xl font-bold text-amber-100 hidden leading-tight"></h3>
-                            <div class="flex items-center justify-start">
+                            <div id="phase-trend-badge-wrap" class="flex items-center justify-start">
                                 <span id="phase-trend-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border bg-slate-800/80 border-slate-600/50 text-slate-200 leading-snug">
                                     --
                                 </span>
@@ -1009,6 +1009,96 @@
             </div>
         </section>
 
+        <!-- אזור שמירת תזכורת ביומן מתחת לסימולציה -->
+        <section id="calendar-reminder-section" class="glass-card glass-card-hover rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-center">
+                <button id="toggle-calendar-btn" type="button" aria-expanded="false" aria-controls="calendar-panel" class="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700/90 border border-amber-300/40 text-amber-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
+                    <svg class="w-4 h-4 text-amber-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <path d="M12 14v4M10 16h4"/>
+                    </svg>
+                    <span>רוצה לקבל תזכורת ביומן</span>
+                    <svg id="calendar-chevron" class="w-4 h-4 text-amber-200/80 transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- פאנל בחירת התזכורת ושמירה ליומן -->
+            <div id="calendar-panel" class="hidden mt-4 pt-4 border-t border-slate-700/50 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- בחירת סוג המועד לתזכורת -->
+                    <div class="space-y-1.5">
+                        <label for="calendar-event-type" class="block text-xs font-semibold text-slate-300">איזה מועד תרצו לשמור?</label>
+                        <select id="calendar-event-type" class="w-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-slate-100 text-xs sm:text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-300/40 transition cursor-pointer">
+                            <option value="next_rise" selected>זריחת הירח הקרובה</option>
+                            <option value="next_set">שקיעת הירח הקרובה</option>
+                            <option value="next_full">הירח המלא הבא</option>
+                            <option value="next_new">מולד הירח הבא</option>
+                            <option value="sim_selected">המועד שנבחר בסימולציה</option>
+                        </select>
+                    </div>
+
+                    <!-- בחירת זמן ההתראה מראש (כלול בקובץ ICS) -->
+                    <div class="space-y-1.5">
+                        <label for="calendar-alert-lead" class="block text-xs font-semibold text-slate-300">התראה מראש (בקובץ היומן .ics)</label>
+                        <select id="calendar-alert-lead" class="w-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-slate-100 text-xs sm:text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-300/40 transition cursor-pointer">
+                            <option value="0">בשעת האירוע</option>
+                            <option value="15" selected>15 דקות לפני</option>
+                            <option value="30">30 דקות לפני</option>
+                            <option value="60">שעה לפני</option>
+                            <option value="1440">יום לפני</option>
+                            <option value="-1">ללא התראה</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- הודעה כשהמשתמש בחר "המועד שנבחר בסימולציה" אך הסימולציה עדיין כבויה -->
+                <div id="calendar-sim-notice" class="hidden bg-purple-950/50 border border-purple-400/35 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <p class="text-xs sm:text-sm text-purple-100 text-center sm:text-right">כדי לשמור תזכורת למועד מותאם אישית, פתחו את הסימולציה ובחרו יום ושעה.</p>
+                    <button id="calendar-open-sim-btn" type="button" class="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl bg-purple-600/40 hover:bg-purple-500/50 border border-purple-300/50 text-white transition cursor-pointer">
+                        פתיחת סימולציה
+                    </button>
+                </div>
+
+                <!-- תצוגה מקדימה של פרטי התזכורת שיישמרו ביומן -->
+                <div id="calendar-preview-box" class="bg-slate-950/60 border border-slate-700/50 rounded-2xl p-3.5 sm:p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold text-amber-200/90">תצוגה מקדימה של התזכורת</span>
+                        <span id="calendar-preview-title" class="text-xs sm:text-sm font-bold text-white">--</span>
+                    </div>
+                    <div id="calendar-preview-text" class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap break-words font-sans leading-relaxed">--</div>
+                </div>
+
+                <!-- כפתורי שמירה ביומן Google או הורדת קובץ יומן (.ics) -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+                    <a id="calendar-google-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        <span>הוספה ליומן Google</span>
+                    </a>
+
+                    <button id="calendar-ics-btn" type="button" class="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-amber-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>הורדת קובץ יומן (.ics) לאייפון / אנדרואיד / Outlook</span>
+                    </button>
+                </div>
+
+                <!-- משוב קצר לאחר הורדה -->
+                <p id="calendar-feedback-msg" class="hidden text-center text-xs font-medium text-emerald-300"></p>
+            </div>
+        </section>
+
         <!-- פוטר קטן -->
         <footer class="text-center text-xs text-slate-500 pt-2 pb-4">
             חישובים אסטרונומיים עצמאיים לפי שיטת Jean Meeus (כולל פרלקסה טופוצנטרית ושבירה אטמוספרית) • מותאם לשעון ישראל (Asia/Jerusalem)
@@ -1063,6 +1153,12 @@
         let liveCompassHeading = null;
         let dialContinuousAngle = 0;
         let currentMoonPointerAz = 0;
+
+        // מצב אזור תזכורות ביומן
+        let isCalendarPanelOpen = false;
+        let currentCalendarEvent = null;
+        let lastCalendarCacheKey = '';
+        let calendarFeedbackTimer = null;
 
         // ==========================================
         // 2. מנוע חישוב אסטרונומי (Jean Meeus)
@@ -1337,6 +1433,70 @@
             }
 
             return { rise, transit, set };
+        }
+
+        /** איתור הזריחה העתידית הקרובה והשקיעה העתידית הקרובה ביחס למועד הנתון */
+        function findNextRiseAndSetFromNow(refDate, lat, lon) {
+            const stepMs = 10 * 60000;
+            const startMs = refDate.getTime();
+            let prevT = startMs;
+            let prevAlt = getMoonPosition(refDate, lat, lon).altitude;
+            let nextRise = null;
+            let nextSet = null;
+
+            for (let i = 1; i <= 240; i++) {
+                const t = startMs + i * stepMs;
+                const alt = getMoonPosition(new Date(t), lat, lon).altitude;
+                if (!nextRise && alt >= HORIZON_ALT_DEG && prevAlt < HORIZON_ALT_DEG) {
+                    nextRise = refineHorizonCrossing(prevT, t, lat, lon, true);
+                }
+                if (!nextSet && alt < HORIZON_ALT_DEG && prevAlt >= HORIZON_ALT_DEG) {
+                    nextSet = refineHorizonCrossing(prevT, t, lat, lon, false);
+                }
+                if (nextRise && nextSet) break;
+                prevT = t;
+                prevAlt = alt;
+            }
+            return { nextRise, nextSet };
+        }
+
+        /** איתור זריחת הירח הקרובה ביותר למועד הנתון (מעדיף זריחה עתידית ביחס ל-minDate) */
+        function findMoonriseNearDate(targetDate, minDate, lat, lon) {
+            const stepMs = 10 * 60000;
+            const centerMs = targetDate.getTime();
+            // חלון של ±26 שעות מבטיח מציאת הזריחה שלפני השיא וזו שאחריו
+            const startMs = centerMs - 26 * 3600000;
+            const endMs = centerMs + 26 * 3600000;
+
+            const rises = [];
+            let prevT = startMs;
+            let prevAlt = getMoonPosition(new Date(startMs), lat, lon).altitude;
+
+            for (let t = startMs + stepMs; t <= endMs; t += stepMs) {
+                const alt = getMoonPosition(new Date(t), lat, lon).altitude;
+                if (alt >= HORIZON_ALT_DEG && prevAlt < HORIZON_ALT_DEG) {
+                    rises.push(refineHorizonCrossing(prevT, t, lat, lon, true));
+                }
+                prevT = t;
+                prevAlt = alt;
+            }
+
+            if (rises.length === 0) return null;
+
+            const minMs = minDate ? minDate.getTime() : 0;
+            const futureRises = rises.filter((r) => r.time.getTime() >= minMs);
+            const candidates = futureRises.length > 0 ? futureRises : rises;
+
+            let best = candidates[0];
+            let bestDiff = Math.abs(best.time.getTime() - centerMs);
+            for (let i = 1; i < candidates.length; i++) {
+                const diff = Math.abs(candidates[i].time.getTime() - centerMs);
+                if (diff < bestDiff) {
+                    best = candidates[i];
+                    bestDiff = diff;
+                }
+            }
+            return best;
         }
 
         // ==========================================
@@ -1841,11 +2001,21 @@
                 }
             }
 
+            // הסתרת תגית "הולך וגדל / הולך וקטן" כאשר מוצג "מולד ירח" או "ירח מלא"
             const trendBadge = document.getElementById('phase-trend-badge');
+            const trendBadgeWrap = document.getElementById('phase-trend-badge-wrap');
             if (trendBadge) {
-                trendBadge.textContent = phaseData.isWaxing
-                    ? 'הולך וגדל לקראת ירח מלא'
-                    : 'הולך וקטן לקראת מולד ירח חדש';
+                if (phaseData.phaseName) {
+                    trendBadge.textContent = '';
+                    trendBadge.classList.add('hidden');
+                    if (trendBadgeWrap) trendBadgeWrap.classList.add('hidden');
+                } else {
+                    trendBadge.textContent = phaseData.isWaxing
+                        ? 'הולך וגדל לקראת ירח מלא'
+                        : 'הולך וקטן לקראת מולד ירח חדש';
+                    trendBadge.classList.remove('hidden');
+                    if (trendBadgeWrap) trendBadgeWrap.classList.remove('hidden');
+                }
             }
 
             const illumEl = document.getElementById('illumination-pct');
@@ -2042,6 +2212,11 @@
             if (nextNewCountdown) nextNewCountdown.textContent = formatCountdownDays(cachedNextNew, realNow);
             if (nextNewGreg) nextNewGreg.textContent = formatGregorianIsrael(cachedNextNew);
             if (nextNewHeb) nextNewHeb.textContent = formatHebrewDateIsrael(cachedNextNew);
+
+            // עדכון תצוגה מקדימה של התזכורת ביומן רק כשהפאנל פתוח
+            if (isCalendarPanelOpen) {
+                updateCalendarReminderUI(realNow);
+            }
         }
 
         // ==========================================
@@ -2052,6 +2227,7 @@
             citySelectEl.addEventListener('change', (e) => {
                 currentCityKey = e.target.value;
                 lastHeavyCalcKey = '';
+                lastCalendarCacheKey = '';
                 updateUI();
             });
         }
@@ -2132,6 +2308,7 @@
             }
 
             lastHeavyCalcKey = '';
+            lastCalendarCacheKey = '';
             updateUI();
         }
 
@@ -2153,6 +2330,7 @@
             resetSimBtn.addEventListener('click', () => {
                 syncSimControlsToNow();
                 lastHeavyCalcKey = '';
+                lastCalendarCacheKey = '';
                 updateUI();
             });
         }
@@ -2162,6 +2340,7 @@
                 simMinutesOfDay = parseInt(e.target.value, 10) || 0;
                 if (simTimeLabel) simTimeLabel.textContent = formatMinutesToHHMM(simMinutesOfDay);
                 lastHeavyCalcKey = '';
+                lastCalendarCacheKey = '';
                 updateUI();
             });
         }
@@ -2171,6 +2350,7 @@
                 simDayOffset = parseInt(e.target.value, 10) || 0;
                 if (simDayOffsetLabel) simDayOffsetLabel.textContent = formatDayOffsetLabel(simDayOffset);
                 lastHeavyCalcKey = '';
+                lastCalendarCacheKey = '';
                 updateUI();
             });
         }
@@ -2230,7 +2410,7 @@
             if (!moonLabelEl) return;
             const counter = -(dialContinuousAngle + currentMoonPointerAz);
             moonLabelEl.style.transition = immediate ? 'none' : 'transform 0.14s ease-out';
-            moonLabelEl.setAttribute('transform', `rotate(${counter.toFixed(2)} 120 -3)`);
+            moonLabelEl.setAttribute('transform', `rotate(${counter.toFixed(2)} 120 -4)`);
         }
 
         /** סיבוב חוגת המצפן ושמירה על אותיות הכיוון וציוני המעלות ישרים וקריאים */
@@ -2402,7 +2582,388 @@
         }
 
         // ==========================================
-        // 8. אתחול ראשוני ולולאת עדכון חיה
+        // 8. תזכורות ביומן (Google Calendar + קובץ .ics)
+        // ==========================================
+        const toggleCalendarBtn = document.getElementById('toggle-calendar-btn');
+        const calendarPanel = document.getElementById('calendar-panel');
+        const calendarChevron = document.getElementById('calendar-chevron');
+        const calendarEventTypeEl = document.getElementById('calendar-event-type');
+        const calendarAlertLeadEl = document.getElementById('calendar-alert-lead');
+        const calendarSimNotice = document.getElementById('calendar-sim-notice');
+        const calendarOpenSimBtn = document.getElementById('calendar-open-sim-btn');
+        const calendarPreviewBox = document.getElementById('calendar-preview-box');
+        const calendarPreviewTitle = document.getElementById('calendar-preview-title');
+        const calendarPreviewText = document.getElementById('calendar-preview-text');
+        const calendarGoogleBtn = document.getElementById('calendar-google-btn');
+        const calendarIcsBtn = document.getElementById('calendar-ics-btn');
+        const calendarFeedbackMsg = document.getElementById('calendar-feedback-msg');
+
+        /** החזרת הכתובת הקבועה של האתר ב-GitHub Pages (עובדת תמיד גם בתצוגה מקדימה ובקובץ מקומי) */
+        const SITE_URL = 'https://moongazernow.github.io/whereismymoon/';
+        function getSiteUrl() {
+            return SITE_URL;
+        }
+
+        /** המרת Date לפורמט תאריך ושעה תקני ליומן ב-UTC (YYYYMMDDTHHMMSSZ) */
+        function formatCalendarUtc(date) {
+            const y = date.getUTCFullYear();
+            const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+            const d = String(date.getUTCDate()).padStart(2, '0');
+            const hh = String(date.getUTCHours()).padStart(2, '0');
+            const mm = String(date.getUTCMinutes()).padStart(2, '0');
+            const ss = String(date.getUTCSeconds()).padStart(2, '0');
+            return `${y}${m}${d}T${hh}${mm}${ss}Z`;
+        }
+
+        /** ניקוי וסימון תווים מיוחדים לפי תקן RFC 5545 לקובץ .ics */
+        function escapeIcsText(str) {
+            return String(str || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/;/g, '\\;')
+                .replace(/,/g, '\\,')
+                .replace(/\r?\n/g, '\\n');
+        }
+
+        /** קיפול שורות UTF-8 בטוח (עד 73 בתים לשורה) לפי תקן RFC 5545 */
+        function foldIcsLine(line) {
+            const maxBytes = 73;
+            const out = [];
+            let current = '';
+            let currentBytes = 0;
+
+            for (const ch of line) {
+                const code = ch.codePointAt(0);
+                let charBytes = 1;
+                if (code > 0xFFFF) charBytes = 4;
+                else if (code > 0x7FF) charBytes = 3;
+                else if (code > 0x7F) charBytes = 2;
+
+                if (currentBytes + charBytes > maxBytes && current.length > 0) {
+                    out.push(current);
+                    current = ' ' + ch;
+                    currentBytes = 1 + charBytes;
+                } else {
+                    current += ch;
+                    currentBytes += charBytes;
+                }
+            }
+            if (current.length > 0) out.push(current);
+            return out.join('\r\n');
+        }
+
+        /** בניית אובייקט נתוני האירוע לשמירה ביומן */
+        function buildCalendarEventData(type, realNow) {
+            const city = CITIES[currentCityKey] || CITIES.tel_aviv;
+            let eventDate = null;
+            let title = '';
+            let directionLine = '';
+            let extraNote = '';
+
+            if (type === 'next_rise') {
+                const { nextRise } = findNextRiseAndSetFromNow(realNow, city.lat, city.lon);
+                if (!nextRise) return null;
+                eventDate = nextRise.time;
+                title = 'זריחת הירח - איפה הירח?';
+                directionLine = `כיוון המבט: ${getCompassDirectionHebrew(nextRise.azimuth)}, אזימוט ${Math.round(nextRise.azimuth)}° (באופק המזרחי)`;
+            } else if (type === 'next_set') {
+                const { nextSet } = findNextRiseAndSetFromNow(realNow, city.lat, city.lon);
+                if (!nextSet) return null;
+                eventDate = nextSet.time;
+                title = 'שקיעת הירח - איפה הירח?';
+                directionLine = `כיוון המבט: ${getCompassDirectionHebrew(nextSet.azimuth)}, אזימוט ${Math.round(nextSet.azimuth)}° (באופק המערבי)`;
+            } else if (type === 'next_full') {
+                const fullMoment = cachedNextFull || findNextLunarPhase(realNow, 180);
+                const fullMoonRise = findMoonriseNearDate(fullMoment, realNow, city.lat, city.lon);
+                if (fullMoonRise) {
+                    eventDate = fullMoonRise.time;
+                    title = 'זריחת הירח המלא הבא - איפה הירח?';
+                    directionLine = `כיוון המבט בזריחה: ${getCompassDirectionHebrew(fullMoonRise.azimuth)}, אזימוט ${Math.round(fullMoonRise.azimuth)}° (באופק המזרחי)`;
+                    extraNote = `מועד שיא המלאות המדויק: ${formatTimeIsrael(fullMoment, false)}, ${formatGregorianDateOnlyIsrael(fullMoment)}`;
+                } else {
+                    eventDate = fullMoment;
+                    title = 'ירח מלא - איפה הירח?';
+                    const pos = getMoonPosition(eventDate, city.lat, city.lon);
+                    if (pos.altitude >= HORIZON_ALT_DEG) {
+                        directionLine = `כיוון המבט: ${getCompassDirectionHebrew(pos.azimuth)}, אזימוט ${Math.round(pos.azimuth)}°, בגובה ${Math.round(pos.altitude)}° מעל האופק`;
+                    } else {
+                        directionLine = 'כיוון המבט: הירח נמצא מתחת לקו האופק בשעה המדויקת';
+                    }
+                }
+            } else if (type === 'next_new') {
+                eventDate = cachedNextNew || findNextLunarPhase(realNow, 0);
+                title = 'מולד הירח - איפה הירח?';
+                const pos = getMoonPosition(eventDate, city.lat, city.lon);
+                if (pos.altitude >= HORIZON_ALT_DEG) {
+                    directionLine = `כיוון המבט: ${getCompassDirectionHebrew(pos.azimuth)}, אזימוט ${Math.round(pos.azimuth)}°, בגובה ${Math.round(pos.altitude)}° מעל האופק`;
+                } else {
+                    directionLine = 'כיוון המבט: הירח נמצא מתחת לקו האופק במועד המולד';
+                }
+                extraNote = 'הערה: במועד מולד הירח לא ניתן לראות את הירח בשמיים; סהר דק עשוי להיראות כיום-יומיים לאחר מכן עם שקיעת השמש.';
+            } else if (type === 'sim_selected') {
+                if (!isSimMode) return null;
+                eventDate = createIsraelDate(simDayOffset, simMinutesOfDay);
+                title = 'תצפית ירח מתוכננת - איפה הירח?';
+                const pos = getMoonPosition(eventDate, city.lat, city.lon);
+                const phase = getMoonPhaseData(eventDate);
+                if (pos.altitude >= HORIZON_ALT_DEG) {
+                    directionLine = `כיוון המבט: ${getCompassDirectionHebrew(pos.azimuth)}, אזימוט ${Math.round(pos.azimuth)}°, בגובה ${Math.round(pos.altitude)}° מעל האופק`;
+                } else {
+                    const { nextRise } = findNextRiseAndSetFromNow(eventDate, city.lat, city.lon);
+                    directionLine = nextRise
+                        ? `כיוון המבט: הירח מתחת לאופק במועד שנבחר (הזריחה הבאה ב-${formatTimeIsrael(nextRise.time)}, כיוון ${getCompassDirectionHebrew(nextRise.azimuth)}, אזימוט ${Math.round(nextRise.azimuth)}°)`
+                        : 'כיוון המבט: הירח מתחת לקו האופק במועד שנבחר';
+                }
+                extraNote = `אחוז השטח המואר: ${Math.round(phase.illumination * 100)}%`;
+            }
+
+            if (!eventDate) return null;
+
+            const timeStr = formatTimeIsrael(eventDate, false);
+            const gregStr = formatGregorianIsrael(eventDate);
+            const hebStr = formatHebrewDateIsrael(eventDate);
+            const siteUrl = getSiteUrl();
+
+            const baseLines = [
+                `שעה מדויקת: ${timeStr} (שעון ישראל)`,
+                `תאריך: ${gregStr}`,
+                hebStr ? `תאריך עברי: ${hebStr}` : '',
+                `מיקום בארץ: ${city.name}`,
+                directionLine,
+                extraNote
+            ].filter(Boolean);
+
+            const plainLines = [
+                ...baseLines,
+                siteUrl
+                    ? `קישור לאתר "איפה הירח?":\n${siteUrl}`
+                    : 'אתר "איפה הירח?"'
+            ];
+
+            const endDate = new Date(eventDate.getTime() + 30 * 60000);
+            return {
+                type,
+                title,
+                startDate: eventDate,
+                endDate,
+                location: `${city.name}, ישראל`,
+                baseLines,
+                description: plainLines.join('\n'),
+                url: siteUrl
+            };
+        }
+
+        /** יצירת קישור ישיר ל-Google Calendar עם כתובת מלאה ולחיצה בטקסט פשוט */
+        function buildGoogleCalendarUrl(eventData) {
+            const datesParam = `${formatCalendarUtc(eventData.startDate)}/${formatCalendarUtc(eventData.endDate)}`;
+            const params = new URLSearchParams({
+                action: 'TEMPLATE',
+                text: eventData.title,
+                dates: datesParam,
+                details: eventData.description,
+                location: eventData.location,
+                ctz: TIMEZONE
+            });
+            return `https://calendar.google.com/calendar/render?${params.toString()}`;
+        }
+
+        /** יצירת תוכן קובץ יומן תקני (.ics) כולל התראה מראש וכתובת מלאה ולחיצה */
+        function buildIcsContent(eventData, leadMinutes) {
+            const nowUtc = formatCalendarUtc(new Date());
+            const uid = `moon-${eventData.type}-${eventData.startDate.getTime()}@whereismymoon`;
+            const lines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//WhereIsMyMoon//Davidson Institute//HE',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                `UID:${uid}`,
+                `DTSTAMP:${nowUtc}`,
+                `DTSTART:${formatCalendarUtc(eventData.startDate)}`,
+                `DTEND:${formatCalendarUtc(eventData.endDate)}`,
+                `SUMMARY:${escapeIcsText(eventData.title)}`,
+                `LOCATION:${escapeIcsText(eventData.location)}`,
+                `DESCRIPTION:${escapeIcsText(eventData.description)}`
+            ];
+
+            if (eventData.url) {
+                lines.push(`URL:${eventData.url}`);
+            }
+
+            if (Number.isFinite(leadMinutes) && leadMinutes >= 0) {
+                const trigger = leadMinutes === 0 ? 'PT0M' : `-PT${leadMinutes}M`;
+                lines.push(
+                    'BEGIN:VALARM',
+                    'ACTION:DISPLAY',
+                    `DESCRIPTION:${escapeIcsText(eventData.title)}`,
+                    `TRIGGER:${trigger}`,
+                    'END:VALARM'
+                );
+            }
+
+            lines.push('END:VEVENT', 'END:VCALENDAR');
+            return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+        }
+
+        function setCalendarActionsEnabled(enabled) {
+            if (calendarGoogleBtn) {
+                if (enabled) {
+                    calendarGoogleBtn.classList.remove('opacity-45', 'pointer-events-none');
+                    calendarGoogleBtn.removeAttribute('aria-disabled');
+                } else {
+                    calendarGoogleBtn.classList.add('opacity-45', 'pointer-events-none');
+                    calendarGoogleBtn.setAttribute('aria-disabled', 'true');
+                    calendarGoogleBtn.setAttribute('href', '#');
+                }
+            }
+            if (calendarIcsBtn) {
+                calendarIcsBtn.disabled = !enabled;
+                calendarIcsBtn.classList.toggle('opacity-45', !enabled);
+                calendarIcsBtn.classList.toggle('cursor-not-allowed', !enabled);
+            }
+        }
+
+        function showCalendarFeedback(msg) {
+            if (!calendarFeedbackMsg) return;
+            if (calendarFeedbackTimer) {
+                clearTimeout(calendarFeedbackTimer);
+                calendarFeedbackTimer = null;
+            }
+            calendarFeedbackMsg.textContent = msg;
+            calendarFeedbackMsg.classList.remove('hidden');
+            calendarFeedbackTimer = setTimeout(() => {
+                calendarFeedbackMsg.classList.add('hidden');
+            }, 5000);
+        }
+
+        function updateCalendarReminderUI(realNow) {
+            const type = calendarEventTypeEl ? calendarEventTypeEl.value : 'next_rise';
+            const leadMinutes = calendarAlertLeadEl ? parseInt(calendarAlertLeadEl.value, 10) : 15;
+            const minuteBucket = Math.floor(realNow.getTime() / 60000);
+            const cacheKey = `${type}_${currentCityKey}_${isSimMode ? 1 : 0}_${simDayOffset}_${simMinutesOfDay}_${leadMinutes}_${minuteBucket}`;
+
+            if (cacheKey === lastCalendarCacheKey) return;
+            lastCalendarCacheKey = cacheKey;
+
+            // טיפול במקרה שבו נבחר מועד הסימולציה כשהסימולציה סגורה
+            if (type === 'sim_selected' && !isSimMode) {
+                currentCalendarEvent = null;
+                if (calendarSimNotice) calendarSimNotice.classList.remove('hidden');
+                if (calendarPreviewBox) calendarPreviewBox.classList.add('hidden');
+                setCalendarActionsEnabled(false);
+                return;
+            }
+
+            if (calendarSimNotice) calendarSimNotice.classList.add('hidden');
+            if (calendarPreviewBox) calendarPreviewBox.classList.remove('hidden');
+
+            const eventData = buildCalendarEventData(type, realNow);
+            currentCalendarEvent = eventData;
+
+            if (!eventData) {
+                if (calendarPreviewTitle) calendarPreviewTitle.textContent = 'לא נמצא מועד זמין';
+                if (calendarPreviewText) calendarPreviewText.textContent = 'לא ניתן היה לחשב את המועד המבוקש כעת.';
+                setCalendarActionsEnabled(false);
+                return;
+            }
+
+            if (calendarPreviewTitle) calendarPreviewTitle.textContent = eventData.title;
+            if (calendarPreviewText) {
+                calendarPreviewText.innerHTML = '';
+                eventData.baseLines.forEach((line) => {
+                    calendarPreviewText.appendChild(document.createTextNode(line));
+                    calendarPreviewText.appendChild(document.createElement('br'));
+                });
+                if (eventData.url) {
+                    calendarPreviewText.appendChild(document.createTextNode('קישור לאתר "איפה הירח?":'));
+                    calendarPreviewText.appendChild(document.createElement('br'));
+                    const linkEl = document.createElement('a');
+                    linkEl.href = eventData.url;
+                    linkEl.target = '_blank';
+                    linkEl.rel = 'noopener noreferrer';
+                    linkEl.textContent = eventData.url;
+                    linkEl.dir = 'ltr';
+                    linkEl.className = 'inline-block text-sky-300 hover:text-sky-200 underline underline-offset-2 font-semibold transition break-all';
+                    calendarPreviewText.appendChild(linkEl);
+                } else {
+                    calendarPreviewText.appendChild(document.createTextNode('אתר "איפה הירח?"'));
+                }
+            }
+            if (calendarGoogleBtn) {
+                calendarGoogleBtn.setAttribute('href', buildGoogleCalendarUrl(eventData));
+            }
+            setCalendarActionsEnabled(true);
+        }
+
+        if (toggleCalendarBtn && calendarPanel) {
+            toggleCalendarBtn.addEventListener('click', () => {
+                isCalendarPanelOpen = !isCalendarPanelOpen;
+                calendarPanel.classList.toggle('hidden', !isCalendarPanelOpen);
+                toggleCalendarBtn.setAttribute('aria-expanded', isCalendarPanelOpen ? 'true' : 'false');
+                if (calendarChevron) {
+                    calendarChevron.classList.toggle('rotate-180', isCalendarPanelOpen);
+                }
+                if (isCalendarPanelOpen) {
+                    lastCalendarCacheKey = '';
+                    updateCalendarReminderUI(new Date());
+                }
+            });
+        }
+
+        if (calendarEventTypeEl) {
+            calendarEventTypeEl.addEventListener('change', () => {
+                lastCalendarCacheKey = '';
+                updateCalendarReminderUI(new Date());
+            });
+        }
+
+        if (calendarAlertLeadEl) {
+            calendarAlertLeadEl.addEventListener('change', () => {
+                lastCalendarCacheKey = '';
+                updateCalendarReminderUI(new Date());
+            });
+        }
+
+        if (calendarOpenSimBtn) {
+            calendarOpenSimBtn.addEventListener('click', () => {
+                if (!isSimMode) {
+                    setSimulationMode(true);
+                }
+            });
+        }
+
+        if (calendarGoogleBtn) {
+            calendarGoogleBtn.addEventListener('click', (e) => {
+                if (!currentCalendarEvent) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        if (calendarIcsBtn) {
+            calendarIcsBtn.addEventListener('click', () => {
+                if (!currentCalendarEvent) return;
+                try {
+                    const leadMinutes = calendarAlertLeadEl ? parseInt(calendarAlertLeadEl.value, 10) : 15;
+                    const icsContent = buildIcsContent(currentCalendarEvent, leadMinutes);
+                    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `whereismymoon-${currentCalendarEvent.type}.ics`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showCalendarFeedback('קובץ היומן הורד בהצלחה — פתחו אותו כדי לשמור את התזכורת ביומן.');
+                } catch (err) {
+                    showCalendarFeedback('אירעה שגיאה ביצירת קובץ היומן. נסו להוסיף דרך Google Calendar.');
+                }
+            });
+        }
+
+        // ==========================================
+        // 9. אתחול ראשוני ולולאת עדכון חיה
         // ==========================================
 
         /** התאמת מיקום כדור הארץ והירח באיור מבט העל במצב מחשב בלבד (הרחקה קלה מהשמש שמאלה) */
