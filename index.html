@@ -158,23 +158,76 @@
         }
 
         body.sim-mode-active #sim-header-row {
-            display: flex;
-            flex-wrap: nowrap;
+            display: grid;
+            grid-template-columns: 1fr auto;
             align-items: center;
-            justify-content: space-between;
             gap: 0.375rem;
         }
 
         body.sim-mode-active #sim-active-controls {
+            justify-self: end;
             align-items: flex-end;
         }
 
+        /* במצב טלפון כשהחלון ממוזער: כפתור "הרחב" באמצע, והשאר בצד שמאל */
+        body.sim-mode-active #sim-section.sim-minimized #sim-header-row {
+            grid-template-columns: 1fr auto 1fr;
+        }
+
+        body.sim-mode-active #sim-section.sim-minimized #sim-datetime-box {
+            justify-self: start;
+        }
+
+        body.sim-mode-active #sim-section.sim-minimized #sim-minimize-btn {
+            grid-column: 2;
+            justify-self: center;
+        }
+
+        body.sim-mode-active #sim-section.sim-minimized #sim-active-controls {
+            grid-column: 3;
+            justify-self: end;
+            align-items: flex-end;
+        }
+
+        /* האחדה אחידה לכפתורי/תגיות הסימולציה */
+        .sim-unified-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1.2;
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.75rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sim-unified-badge {
+            background: rgba(168, 85, 247, 0.25);
+            border: 1px solid rgba(216, 180, 254, 0.5);
+            color: #f3e8ff;
+        }
+
+        .sim-unified-neutral {
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.42);
+            color: #e2e8f0;
+        }
+
+        .sim-unified-neutral:hover {
+            background: rgba(51, 65, 85, 0.95);
+            border-color: rgba(216, 180, 254, 0.55);
+            color: #ffffff;
+        }
+
         body.sim-mode-active #toggle-sim-btn {
-            padding: 0.3rem 0.5rem;
-            font-size: 0.65625rem;
-            line-height: 1.15;
-            border-radius: 0.625rem;
-            border-color: rgba(216, 180, 254, 0.45);
+            padding: 0.45rem 0.75rem;
+            font-size: 0.75rem;
+            line-height: 1.2;
+            border-radius: 0.75rem;
             white-space: nowrap;
         }
 
@@ -183,7 +236,8 @@
                 padding: 1rem 1.25rem;
             }
 
-            body.sim-mode-active #sim-header-row {
+            body.sim-mode-active #sim-header-row,
+            body.sim-mode-active #sim-section.sim-minimized #sim-header-row {
                 display: grid;
                 grid-template-columns: 1fr auto 1fr;
                 align-items: center;
@@ -191,21 +245,24 @@
             }
 
             body.sim-mode-active #sim-datetime-box {
+                grid-column: 1;
                 justify-self: start;
             }
 
             body.sim-mode-active #sim-minimize-btn {
+                grid-column: 2;
                 justify-self: center;
             }
 
             body.sim-mode-active #sim-active-controls {
+                grid-column: 3;
                 justify-self: end;
                 align-items: center;
             }
 
             body.sim-mode-active #toggle-sim-btn {
-                padding: 0.5rem 0.875rem;
-                font-size: 0.8125rem;
+                padding: 0.45rem 0.75rem;
+                font-size: 0.75rem;
                 border-radius: 0.75rem;
             }
         }
@@ -867,13 +924,13 @@
                         <g transform="translate(678, 150)">
                             <circle cx="0" cy="0" r="312" fill="url(#sunGlowGrad)"/>
                             <circle cx="0" cy="0" r="280" fill="url(#sunSurfaceGrad)" stroke="#fefce8" stroke-width="2.5"/>
-                            <!-- המילה "השמש" עומדת (אותיות מיושרות זו מעל זו) בקצה השמאלי הגלוי של השמש -->
-                            <text x="-262" y="-39" fill="#78350f" font-size="22" font-weight="800" text-anchor="middle" dominant-baseline="central">
-                                <tspan x="-262" y="-39">ה</tspan>
-                                <tspan x="-262" y="-13">ש</tspan>
-                                <tspan x="-262" y="13">מ</tspan>
-                                <tspan x="-262" y="39">ש</tspan>
-                            </text>
+                            <!-- המילה "השמש" עומדת (אותיות נפרדות ומיושרות במדויק זו מעל זו) בקצה השמאלי הגלוי של השמש -->
+                            <g fill="#78350f" font-size="22" font-weight="800" text-anchor="middle" dominant-baseline="central" direction="ltr" unicode-bidi="isolate">
+                                <text x="-262" y="-39">ה</text>
+                                <text x="-262" y="-13">ש</text>
+                                <text x="-262" y="13">מ</text>
+                                <text x="-262" y="39">ש</text>
+                            </g>
                         </g>
 
                         <!-- שלושה חיצים קצרים בצבע השמש היוצאים שמאלה לכיוון כדה"א -->
@@ -992,12 +1049,12 @@
                 </div>
 
                 <!-- משמאל ל"מצב סימולציה פעיל" (במצב פעיל): תגית, כפתור צמצם/הרחב חלון וכפתור סגירה -->
-                <div id="sim-active-controls" class="flex flex-col md:flex-row items-center gap-1 md:gap-2.5 shrink-0">
-                    <span id="sim-status-badge" class="hidden px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-full text-[9.5px] md:text-xs font-semibold border bg-purple-500/25 border-purple-300/50 text-purple-100 shrink-0 whitespace-nowrap leading-tight">מצב סימולציה פעיל</span>
-                    <button id="sim-minimize-btn" type="button" class="hidden items-center justify-center gap-1 px-2 py-1 md:px-3.5 md:py-1.5 rounded-full text-[10.5px] md:text-xs font-semibold border bg-slate-800/90 hover:bg-slate-700 border-purple-300/45 text-purple-100 transition cursor-pointer shrink-0 whitespace-nowrap">
+                <div id="sim-active-controls" class="flex flex-col md:flex-row items-center gap-1.5 md:gap-2.5 shrink-0">
+                    <span id="sim-status-badge" class="hidden sim-unified-btn sim-unified-badge shrink-0 leading-tight">מצב סימולציה פעיל</span>
+                    <button id="sim-minimize-btn" type="button" class="hidden sim-unified-btn sim-unified-neutral shrink-0">
                         <span id="sim-minimize-text">צמצם חלון סימולציה</span>
                     </button>
-                    <button id="toggle-sim-btn" type="button" class="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700/90 border border-sky-400/40 text-sky-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
+                    <button id="toggle-sim-btn" type="button" class="sim-unified-btn sim-unified-neutral">
                         <span id="toggle-sim-btn-text">סימולציה: אני רוצה לבחון מועד אחר</span>
                     </button>
                 </div>
@@ -1005,8 +1062,8 @@
 
             <!-- פאנל הסמנים של הסימולציה (נפתח בעת הפעלת סימולציה) -->
             <div id="sim-panel" class="hidden mt-3 pt-3 md:mt-4 md:pt-4 border-t border-purple-300/25 space-y-3 md:space-y-4">
-                <div class="flex flex-wrap items-center justify-end gap-2">
-                    <button id="reset-sim-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-purple-300/40 text-purple-100 transition cursor-pointer">
+                <div class="flex flex-wrap items-center justify-start gap-2">
+                    <button id="reset-sim-btn" type="button" class="sim-unified-btn sim-unified-neutral">
                         איפוס להיום ועכשיו
                     </button>
                 </div>
@@ -2299,7 +2356,10 @@
                     simMinimizeBtn.classList.remove('hidden');
                     simMinimizeBtn.classList.add('inline-flex');
                 }
-                if (simStatusBadge) simStatusBadge.classList.remove('hidden');
+                if (simStatusBadge) {
+                    simStatusBadge.classList.remove('hidden');
+                    simStatusBadge.textContent = 'מצב סימולציה פעיל';
+                }
                 if (simPanel) simPanel.classList.remove('hidden');
             } else {
                 if (toggleSimBtnText) toggleSimBtnText.textContent = 'סימולציה: אני רוצה לבחון מועד אחר';
@@ -2348,6 +2408,9 @@
                 if (simSectionEl) simSectionEl.classList.toggle('sim-minimized', isSimMinimized);
                 if (simPanel) simPanel.classList.toggle('hidden', isSimMinimized);
                 if (simMinimizeText) simMinimizeText.textContent = isSimMinimized ? 'הרחב' : 'צמצם חלון סימולציה';
+                if (simStatusBadge) {
+                    simStatusBadge.textContent = isSimMinimized ? 'מצב סימולציה פעיל' : 'מצב סימולציה פעיל';
+                }
             });
         }
 
@@ -2407,11 +2470,9 @@
 
         function extractCompassHeading(event) {
             if (!event) return null;
-
             if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
                 return ((event.webkitCompassHeading % 360) + 360) % 360;
             }
-
             if (typeof event.alpha === 'number' && !Number.isNaN(event.alpha)) {
                 let screenAngle = 0;
                 if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
@@ -2419,10 +2480,8 @@
                 } else if (typeof window.orientation === 'number') {
                     screenAngle = window.orientation;
                 }
-                const heading = (360 - event.alpha + screenAngle) % 360;
-                return (heading + 360) % 360;
+                return ((360 - event.alpha + screenAngle) % 360 + 360) % 360;
             }
-
             return null;
         }
 
@@ -2492,12 +2551,8 @@
             const heading = extractCompassHeading(event);
             if (heading === null) return;
 
-            if (isAbsoluteSource) {
-                hasAbsoluteCompassSignal = true;
-            }
-            if (!isLiveCompassActive) {
-                setLiveCompassUIActive();
-            }
+            if (isAbsoluteSource) hasAbsoluteCompassSignal = true;
+            if (!isLiveCompassActive) setLiveCompassUIActive();
             if (liveCompassFallbackTimer) {
                 clearTimeout(liveCompassFallbackTimer);
                 liveCompassFallbackTimer = null;
@@ -2545,9 +2600,7 @@
         async function startLiveCompass(silentAuto = false) {
             if (!isMobileDevice) return;
             if (typeof window.DeviceOrientationEvent === 'undefined') {
-                if (!silentAuto) {
-                    stopLiveCompass('חיישן מצפן אינו זמין בדפדפן או במכשיר זה.');
-                }
+                if (!silentAuto) stopLiveCompass('חיישן מצפן אינו זמין בדפדפן או במכשיר זה.');
                 return;
             }
 
